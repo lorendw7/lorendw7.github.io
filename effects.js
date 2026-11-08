@@ -4,7 +4,7 @@
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const surfaces = [...document.querySelectorAll('.project-card, .now-card, .publication, .case-study')];
+  const surfaces = [...document.querySelectorAll('.project-card, .now-card, .publication, .case-study, .hero-image, .learning-log, .contact-section')];
   const headings = [...document.querySelectorAll('.section-heading, .case-heading, .project-card, .now-card, .publication, .case-facts')];
   const visitedHeadings = new WeakSet();
   const headingTimers = new Map();

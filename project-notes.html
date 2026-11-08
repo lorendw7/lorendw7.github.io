@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#0b1620">
 <link rel="icon" href="assets/favicon.svg?v=monochrome-20261009" type="image/svg+xml">
 <script src="navigation.js?v=20261108-interactive" defer></script>
-<script src="effects.js?v=20261108-english" defer></script>
-<script src="project-notes.js?v=20261108-interactive" defer></script>
-<link rel="stylesheet" href="shanhai.css?v=20261108-ocean">
+<script src="effects.js?v=20261108-glow" defer></script>
+<script src="project-notes.js?v=20261108-glow" defer></script>
+<link rel="stylesheet" href="shanhai.css?v=20261108-glow">
 <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
@@ -24,7 +24,10 @@
 <p class="eyebrow">BEHIND THE PROJECTS / 01—06</p>
 <h1>Project notes.</h1>
 <p>A closer look at how these projects work, the decisions behind them, and the parts I'd like to improve. I've included links to the code wherever it's public.</p>
-<ul class="project-shortcuts" aria-label="Implementation notes">
+</section>
+<nav class="case-reading-nav" id="case-navigation" aria-label="Project notes">
+<span class="small-label">ON THIS PAGE</span>
+<ul class="project-shortcuts case-reading-links">
 <li><a href="#patientflow">01 PatientFlow Cloud</a></li>
 <li><a href="#life-preference">02 Life Preference</a></li>
 <li><a href="#gitlet">03 Gitlet</a></li>
@@ -32,7 +35,7 @@
 <li><a href="#agent-skills">05 Agent Skills Manager</a></li>
 <li><a href="#inkline">06 Inkline</a></li>
 </ul>
-</section>
+</nav>
 
 <section class="case-study" id="patientflow" aria-labelledby="patient-title">
 <div class="case-heading"><span class="eyebrow">01 / BACKEND SYSTEM</span><h2 id="patient-title">PatientFlow Cloud</h2><p>A Spring Boot microservices project spanning patient records, billing, analytics, and authentication.</p></div>

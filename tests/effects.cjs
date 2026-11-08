@@ -63,6 +63,30 @@ const base = process.argv[2] || 'http://127.0.0.1:8765/';
       await heading.hover();
       await page.mouse.move(box.x + 24, box.y + box.height / 2);
       await page.waitForFunction(() => document.querySelector('.pointer-aura').classList.contains('is-visible'));
+      if (!path) {
+        for (const [selector, target] of [
+          ['.hero-image', '.hero-caption'],
+          ['.learning-log', 'h3'],
+          ['.contact-section', 'h2']
+        ]) {
+          const region = page.locator(selector);
+          const pointerTarget = region.locator(target).first();
+          await pointerTarget.scrollIntoViewIfNeeded();
+          await page.waitForTimeout(750);
+          await pointerTarget.hover();
+          await page.waitForFunction(selector => document.querySelector(selector).classList.contains('is-pointer-lit'), selector);
+          const lightLayer = region.locator(':scope > .surface-light');
+          assert.equal(await lightLayer.evaluate(element => getComputedStyle(element).pointerEvents), 'none');
+          assert.equal(await region.evaluate(element => {
+            const target = element.querySelector('a');
+            if (!target) return true;
+            const bounds = target.getBoundingClientRect();
+            if (bounds.bottom < 0 || bounds.top > innerHeight) return true;
+            const hit = document.elementFromPoint(bounds.left + bounds.width / 2, Math.max(0, bounds.top) + Math.min(bounds.height / 2, innerHeight - Math.max(0, bounds.top) - 1));
+            return Boolean(hit && target.contains(hit));
+          }), true, `${selector}: decorative light must preserve link hit targets`);
+        }
+      }
       await page.close();
       console.log(`${path || 'homepage'}: lighting, idle frames, keyboard use and live reduced-motion preferences passed`);
     }

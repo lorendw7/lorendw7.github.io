@@ -15,7 +15,7 @@ The site uses plain HTML, CSS, and JavaScript. It has no build step, application
 | `shanhai.css` | The single shared design, including mobile, print, and motion styles |
 | `main.js` | Homepage navigation, project search and filters, and browser history |
 | `navigation.js` | Links between pages and the reading progress line |
-| `project-notes.js` | Navigation within project notes |
+| `project-notes.js` | Reading position, chapter navigation, and project link sharing |
 | `effects.js` | Pointer lighting, scroll entrances, illustration viewer, and back-to-top control |
 | `welcome.js` | A dismissible first-visit opening and its session preference |
 | `assets/` | Images, fonts, and font licenses |
@@ -26,11 +26,13 @@ The site uses plain HTML, CSS, and JavaScript. It has no build step, application
 
 Both pages share a dark ocean palette: deep blue backgrounds, soft white text, clear blue accents, and a little warm gold. Subtle blue highlights echo the sea in the existing illustrations. The layout uses the spacing and typography of a personal journal, with landscape illustrations and clear sections for research and projects. There is no theme switcher. Old design parameters are removed while project filters and section links remain usable. The full seaside image and its nameplate are kept visible on desktop and mobile.
 
-Pointer effects are decorative and stop when idle. Reduced-motion settings disable them. The content remains readable without JavaScript.
+Layered blue pointer lighting follows the cursor across the background and reading surfaces. The light sits beneath text, stops updating when idle, and stays off on touch devices or with reduced motion enabled. The content remains readable without JavaScript.
 
 Projects can be searched by name, technology, or description alongside the category filters. Searches include additional projects, use shareable `q` URLs, and carry through to implementation notes and back. Clearing a search restores the previous archive disclosure. An empty result includes a reset action.
 
 The seaside illustration opens in a keyboard-accessible image viewer; Escape or the backdrop closes it and returns focus to the original link. Modifier-click and the original image link still work normally. A floating back-to-top control also shows reading progress. Scroll entrances keep content visible throughout and respect reduced motion.
+
+Project notes have a sticky chapter strip that highlights the current section without changing browser history. Each section can copy a clean project link; if the clipboard is unavailable, a selectable link appears instead. Returning to the portfolio preserves the original search and category context.
 
 A short opening appears on the first homepage visit in a tab. The portrait, Enter, Skip, and Escape dismiss it, and the footer can open it again. Section links, project filters, and the notes page bypass it. The opening uses the landscape seaside image on wide screens and a separate portrait image on tall screens; both original images remain in `assets/`. The homepage illustration keeps its full landscape composition.
 
@@ -52,6 +54,7 @@ The browser checks require Node.js, Playwright, and an installed Chromium browse
 node tests/interactions.cjs http://127.0.0.1:8765/
 node tests/project-navigation.cjs http://127.0.0.1:8765/
 node tests/project-search.cjs http://127.0.0.1:8765/
+node tests/reading-notes.cjs http://127.0.0.1:8765/
 node tests/effects.cjs http://127.0.0.1:8765/
 node tests/image-viewer.cjs http://127.0.0.1:8765/
 node tests/welcome.cjs http://127.0.0.1:8765/
