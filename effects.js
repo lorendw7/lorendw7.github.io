@@ -231,7 +231,7 @@
     viewer.className = 'image-viewer';
     viewer.id = 'illustration-viewer';
     viewer.setAttribute('aria-labelledby', 'illustration-title');
-    viewer.innerHTML = '<div class="image-viewer-toolbar"><p id="illustration-title">A study by the sea</p><button type="button" class="image-viewer-close" aria-label="Close illustration">Close <span aria-hidden="true">×</span></button></div><figure><img><figcaption><span lang="zh-Hans">读书，写代码，慢慢弄明白。</span><a target="_blank" rel="noopener noreferrer">Open original <span aria-hidden="true">↗</span></a></figcaption></figure>';
+    viewer.innerHTML = '<div class="image-viewer-toolbar"><p id="illustration-title">A study by the sea</p><button type="button" class="image-viewer-close" aria-label="Close illustration">Close <span aria-hidden="true">×</span></button></div><figure><img><figcaption><span>Read, build, keep learning.</span><a target="_blank" rel="noopener noreferrer">Open original <span aria-hidden="true">↗</span></a></figcaption></figure>';
     const image = viewer.querySelector('img');
     image.alt = source.alt;
     image.width = Number(source.getAttribute('width')) || source.naturalWidth;
