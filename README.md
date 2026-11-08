@@ -24,7 +24,7 @@ The site uses plain HTML, CSS, and JavaScript. It has no build step, application
 | `scripts/` | Packaging and deployment verification |
 | `.github/workflows/pages.yml` | GitHub Pages workflow |
 
-Both pages share a light design with warm paper backgrounds, dark green text, and terracotta accents. The layout uses the spacing and typography of a personal journal, with landscape illustrations and clear sections for research and projects. There is no theme switcher. Old design parameters are removed while project filters and section links remain usable. The full seaside image and its nameplate are kept visible on desktop and mobile.
+Both pages share a dark ocean palette: deep blue backgrounds, soft white text, clear blue accents, and a little warm gold. Subtle blue highlights echo the sea in the existing illustrations. The layout uses the spacing and typography of a personal journal, with landscape illustrations and clear sections for research and projects. There is no theme switcher. Old design parameters are removed while project filters and section links remain usable. The full seaside image and its nameplate are kept visible on desktop and mobile.
 
 Pointer effects are decorative and stop when idle. Reduced-motion settings disable them. The content remains readable without JavaScript.
 
