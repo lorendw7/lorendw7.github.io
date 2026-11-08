@@ -1,66 +1,94 @@
-# Shandong He — Portfolio
+# Shandong He's portfolio
 
-Personal research and engineering portfolio: https://lorendw7.github.io/
+A personal website about research, software projects, and ongoing study.
 
-A static, English-language website with no application build step, runtime dependencies, external fonts, or analytics. The `Publish portfolio` workflow packages public files from `main` and deploys to GitHub Pages.
+Site: [lorendw7.github.io](https://lorendw7.github.io/)
 
-## Structure
+The site uses plain HTML, CSS, and JavaScript. It has no build step, application dependencies, analytics, music, or sound effects. Fonts are served locally.
 
-- `index.html`: biography, current research, selected projects, awards, and contact.
-- `project-notes.html`: implementation evidence and limitations for the six featured projects.
-- `ink.css`: default Ink / Cinema design with calligraphic paper margins, cool charcoal surfaces, steel-blue lighting, restrained terminal typography, an editorial project layout, print and reduced-motion support. Wide screens use two decorative margins; screens at 1000px and below keep the reading column full width.
-- `styles.css` and `simplefolio.css`: shared layout and retained alternative themes. Both still contain active shared styles.
-- `main.js`: project filters, mobile navigation, history and section tracking.
-- `navigation.js` and `project-notes.js`: navigation between the homepage and project notes, with a decorative reading-progress indicator that follows layout changes.
-- `assets/`: illustrations, portrait and responsive project screenshots. See [asset provenance and licenses](THIRD_PARTY_NOTICES.md).
-- `tests/`: browser checks for interaction and project navigation.
-- `.github/workflows/pages.yml` and `scripts/`: static packaging, deployment, and verification of the public revision.
+## Files
 
-The older themes remain accessible through `?design=academic`, `editorial`, `bento`, and `simplefolio`. The standalone comparison page has been retired.
+| File or folder | Purpose |
+| --- | --- |
+| `index.html` | Introduction, research, projects, current work, experience, and contact |
+| `project-notes.html` | Implementation details and limits for six featured projects |
+| `shanhai.css` | The single shared design, including mobile, print, and motion styles |
+| `main.js` | Homepage navigation, project search and filters, and browser history |
+| `navigation.js` | Links between pages and the reading progress line |
+| `project-notes.js` | Navigation within project notes |
+| `effects.js` | Pointer lighting, scroll entrances, illustration viewer, and back-to-top control |
+| `welcome.js` | A dismissible first-visit opening and its session preference |
+| `assets/` | Images, fonts, and font licenses |
+| `docs/asset-notes.md` | Image generation notes |
+| `tests/` | Browser checks and deployment tests |
+| `scripts/` | Packaging and deployment verification |
+| `.github/workflows/pages.yml` | GitHub Pages workflow |
 
-## Preview and verify
+Both pages share a light design with warm paper backgrounds, dark green text, and terracotta accents. The layout uses the spacing and typography of a personal journal, with landscape illustrations and clear sections for research and projects. There is no theme switcher. Old design parameters are removed while project filters and section links remain usable. The full seaside image and its nameplate are kept visible on desktop and mobile.
 
-Serve the repository with any static HTTP server, for example:
+Pointer effects are decorative and stop when idle. Reduced-motion settings disable them. The content remains readable without JavaScript.
+
+Projects can be searched by name, technology, or description alongside the category filters. Searches include additional projects, use shareable `q` URLs, and carry through to implementation notes and back. Clearing a search restores the previous archive disclosure. An empty result includes a reset action.
+
+The seaside illustration opens in a keyboard-accessible image viewer; Escape or the backdrop closes it and returns focus to the original link. Modifier-click and the original image link still work normally. A floating back-to-top control also shows reading progress. Scroll entrances keep content visible throughout and respect reduced motion.
+
+A short opening appears on the first homepage visit in a tab. The portrait, Enter, Skip, and Escape dismiss it, and the footer can open it again. Section links, project filters, and the notes page bypass it. The opening uses the landscape seaside image on wide screens and a separate portrait image on tall screens; both original images remain in `assets/`. The homepage illustration keeps its full landscape composition.
+
+## Local preview
+
+Run from the repository root:
 
 ```sh
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-With Playwright available, run:
+Open [the local preview](http://127.0.0.1:8765/).
+
+## Checks
+
+The browser checks require Node.js, Playwright, and an installed Chromium browser. Keep the preview server running, then run:
 
 ```sh
 node tests/interactions.cjs http://127.0.0.1:8765/
 node tests/project-navigation.cjs http://127.0.0.1:8765/
+node tests/project-search.cjs http://127.0.0.1:8765/
+node tests/effects.cjs http://127.0.0.1:8765/
+node tests/image-viewer.cjs http://127.0.0.1:8765/
+node tests/welcome.cjs http://127.0.0.1:8765/
+python -m unittest discover -s tests -p 'test_deployment.py'
 ```
 
-`PLAYWRIGHT_MODULE` can point to an existing Playwright installation; `PLAYWRIGHT_CHANNEL` can select an installed browser such as `msedge`. The checks cover desktop and mobile layouts, filters, history, project links, keyboard navigation, reduced motion, and navigation without JavaScript. External project destinations are stubbed in the navigation suite.
+`PLAYWRIGHT_MODULE` can point to an existing Playwright installation. `PLAYWRIGHT_CHANNEL` can select an installed browser, such as `msedge`.
 
-Current-project limitations remain available in native expandable sections. Featured projects use a short overview with implementation notes and source links; the archive remains collapsed by default. Experience entries separate dates, roles, organizations, and responsibilities.
+The checks cover desktop and mobile layouts, filters, history, section links, keyboard access, reduced motion, and navigation without JavaScript. They also check that pointer effects stop when idle and stay off on touch devices. The opening has separate checks for dismissal, session behavior, direct links, and keyboard focus. External project pages are stubbed in the navigation tests. Also inspect both pages visually and check factual claims before publishing.
 
-The default design gives PatientFlow and Inkline larger visual sections, with four quieter project summaries between them. The summaries become a single column on mobile. Honors and experience use aligned date and description columns, inspired by film credits. An original generated misty landscape introduces the closing contact section and shares the hero's restrained blue-gray palette. No movie stills are used.
+## Content
 
-The hero uses the complete landscape illustration on desktop and mobile, including the brass J.Y. nameplate, with links to open the original image at full resolution. The original image assets are unchanged. A shared status row links to current research, Cadence, and the cybersecurity learning log. The ink theme pairs paper-colored serif headings with readable sans-serif body text, small decorative chapter seals, and restrained vermilion accents. Muted calligraphic margins frame the reading column, with low-contrast misty landscapes and a lightweight SVG paper texture. The PhD contact section separates research interests, expected M.S. completion in March 2028, and links to GitHub and the publication.
+- Separate working features from plans, prototypes, and unmeasured results.
+- Kyudai LLM Context Bridge has a Go health endpoint. Model switching, memory, persistence, authentication, and Genkai evaluation are planned. Its demo uses synthetic data.
+- Cadence has a Flutter placeholder and native scaffolding. Scheduling, storage, and sharing are planned.
+- The CANDAR 2026 / WANC paper is accepted and selected for a Best Paper Award. Presentation is required; proceedings are forthcoming.
+- Gitlet source is not public. Keep its implementation notes available.
+- Contact is through GitHub. CVs are available on request; private contact details and resume files are not published.
 
-Five engineering projects retain original HTML/CSS and SVG concept diagrams for service architecture, order processing, commit history, process sampling, and skill publishing. The default design shows only PatientFlow's diagram; alternative themes retain all five. These illustrate implementation structure, not measured results or product screenshots, and include accessible descriptions.
-
-The cybersecurity learning log uses a quiet terminal-style frame, numbered study questions, and a link to existing systems work. The questions are exploratory prompts, not claims of completed security training or projects. The path label and static cursor are decorative; the panel does not emulate an executable shell or introduce animation.
-
-Before pushing, also inspect both pages on desktop and mobile, check local links and image loading, and verify factual claims.
+Asset sources and licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Publishing
 
-GitHub Pages must use **GitHub Actions** as its publishing source (`build_type: workflow`). The workflow runs on pushes to `main` and supports a manual **Run workflow**. It serializes deployments without cancelling an active deployment; a newer queued run replaces an older queued run.
+Set GitHub Pages to use GitHub Actions. The `Publish portfolio` workflow runs on pushes to `main` and can also be started manually. Local edits and checks do not publish the site.
 
-`scripts/package_site.py --revision <full-commit-sha>` creates a fresh `_site/` containing only the public HTML, CSS, JavaScript, asset directory, and attribution notice. It adds `.nojekyll` and `version.json`; local previews, private folders, tests, and repository metadata are not published. Run `python -m unittest discover -s tests -p 'test_deployment.py'` to check packaging and stale-content detection.
+The workflow tests packaging, creates `_site/`, and deploys it. The package contains the public pages, stylesheet, scripts, assets, attribution notice, and image source notes. It also contains `.nojekyll` and `version.json`. Tests, local previews, private folders, and repository metadata are excluded.
 
-The final workflow step verifies the deployed commit and hashes of the public homepage, notes, styles, and scripts. To check manually, run `python scripts/verify_deployment.py --url https://lorendw7.github.io/ --revision <full-commit-sha>`. A push or successful package upload alone is not evidence that the live site has updated.
+To inspect a package locally, use a full commit SHA and an output directory that does not already exist:
 
-## Content boundaries
+```sh
+python scripts/package_site.py --revision <full-commit-sha> --output _site
+```
 
-- Kyudai LLM Context Bridge is current RA work at Kyushu University. Its Go health endpoint is implemented; model switching, memory, persistence, authentication and Genkai evaluation remain planned. The project-site demo uses synthetic data; no measured token savings or quality improvements are claimed.
-- Cadence has a Flutter Today placeholder and native platform scaffolding. Scheduling, storage and sharing are planned, with no feature-complete release.
-- The CANDAR 2026 / WANC paper is accepted and selected for a Best Paper Award, with presentation required and proceedings forthcoming.
-- Keep each project's implemented behavior and limitations explicit. Gitlet source is not public; its implementation notes remain available.
-- Contact is through GitHub; CVs are available on request. Do not publish private contact details or resume files.
+After deployment, the workflow checks the public revision and file hashes. The same check can be run manually:
 
-Local previews, resumes, generated output and temporary files are ignored by Git. Keep deployment commits limited to public site files.
+```sh
+python scripts/verify_deployment.py --url https://lorendw7.github.io/ --revision <full-commit-sha>
+```
+
+A successful upload alone does not confirm that the public site has updated.

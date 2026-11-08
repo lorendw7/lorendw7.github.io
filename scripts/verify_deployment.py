@@ -18,8 +18,8 @@ def check_deployment(base: str, revision: str, read=fetch) -> None:
     if manifest.get("commit") != revision:
         raise ValueError("The public site still serves a different revision")
     fingerprints = manifest.get("sha256", {})
-    required = ("index.html", "project-notes.html", "ink.css", "styles.css", "simplefolio.css",
-                "main.js", "navigation.js", "project-notes.js")
+    required = ("index.html", "project-notes.html", "shanhai.css",
+                "main.js", "navigation.js", "project-notes.js", "effects.js", "welcome.js")
     for name in required:
         # Test the ordinary homepage URL as well as the assets visitors actually request.
         path = "" if name == "index.html" else name

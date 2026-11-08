@@ -7,8 +7,9 @@ import re
 import shutil
 
 PUBLIC_FILES = (
-    "index.html", "project-notes.html", "styles.css", "simplefolio.css", "ink.css",
-    "main.js", "navigation.js", "project-notes.js", "THIRD_PARTY_NOTICES.md",
+    "index.html", "project-notes.html", "shanhai.css",
+    "main.js", "navigation.js", "project-notes.js", "effects.js", "welcome.js", "THIRD_PARTY_NOTICES.md",
+    "docs/asset-notes.md",
 )
 
 

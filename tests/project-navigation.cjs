@@ -14,6 +14,7 @@ const destinations = {
   try {
     for (const width of [1440, 768, 390, 320]) {
       const context = await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
+      await context.addInitScript(() => sessionStorage.setItem('portfolio:welcome-seen', '1'));
       for (const url of Object.values(destinations)) await context.route(url, route => route.fulfill({contentType:'text/html',body:'<title>Destination</title><h1>Website opened</h1>'}));
       const page = await context.newPage();
       page.on('pageerror', error => errors.push(error.message));
@@ -56,21 +57,23 @@ const destinations = {
       console.log(`${width}px: live filter, all website links, popups, reload, history and deep-link recovery passed`);
     }
 
-    for (const design of ['academic', 'editorial', 'bento', 'simplefolio', 'ink']) {
-      const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+    for (const width of [1440, 390, 320]) {
+      const page = await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
+      await page.addInitScript(() => sessionStorage.setItem('portfolio:welcome-seen', '1'));
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto(`${base}?design=${design}&filter=live`, {waitUntil:'domcontentloaded'});
+      await page.goto(`${base}?design=editorial&filter=live`, {waitUntil:'domcontentloaded'});
       await page.locator('#inkline a[href*="project-notes.html"]').click();
-      assert.equal(new URL(page.url()).searchParams.get('design'), design);
+      assert.equal(new URL(page.url()).searchParams.has('design'), false);
       assert.equal(new URL(page.url()).searchParams.get('filter'), 'live');
       assert.equal(new URL(page.url()).hash, '#inkline');
-      assert.equal(await page.locator('html').getAttribute('data-design'), design);
+      assert.equal(await page.locator('html').getAttribute('data-design'), 'ink');
       await page.waitForFunction(() => document.activeElement.id === 'inkline-title');
       await page.locator('.case-back').click();
       assert.equal(new URL(page.url()).hash, '#inkline');
       assert.equal(await page.locator('[data-filter=live]').getAttribute('aria-pressed'), 'true');
       // Returning from a different notes section reveals that project even when the original filter excludes it.
       await page.locator('#inkline a[href*="project-notes.html"]').click();
+      if (await page.locator('.project-index:not([open])').count()) await page.locator('.project-index > summary').click();
       await page.locator('.project-shortcuts a[href="#gitlet"]').click();
       await page.locator('.case-back').click();
       assert.equal(new URL(page.url()).hash, '#gitlet');
@@ -85,7 +88,7 @@ const destinations = {
           const box = img.getBoundingClientRect();
           const frame = img.closest('.website-preview').getBoundingClientRect();
           return box.width > 0 && box.top >= frame.top && box.bottom <= frame.bottom;
-        }), true, `${design}: preview must fit its frame`);
+        }), true, `${width}px: preview must fit its frame`);
       }
       // A non-link description must remain selectable, rather than being covered by a stretched title link.
       assert.equal(await page.locator('#inkline > p').first().evaluate(el => {
@@ -99,6 +102,7 @@ const destinations = {
 
     for (const motion of ['no-preference', 'reduce']) {
       const page = await browser.newPage({reducedMotion:motion});
+      await page.addInitScript(() => sessionStorage.setItem('portfolio:welcome-seen', '1'));
       page.on('pageerror', error => errors.push(error.message));
       await page.addInitScript(() => addEventListener('pagereveal', event => { window.transitionObserved = Boolean(event.viewTransition); }));
       await page.goto(base, {waitUntil:'domcontentloaded'});
@@ -123,6 +127,6 @@ const destinations = {
     assert.equal(await noJS.locator('#projects').isVisible(), true);
     await noJS.close();
     assert.deepEqual(errors, []);
-    console.log('All design variants, return context, text selection and no-JavaScript navigation passed; no script errors.');
+    console.log('Return context, retired theme bookmarks, text selection and no-JavaScript navigation passed; no script errors.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

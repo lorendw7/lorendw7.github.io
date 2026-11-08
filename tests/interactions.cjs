@@ -10,16 +10,20 @@ const expected = ['PatientFlow Cloud', 'Life Preference', 'Gitlet', 'Procmon', '
     const errors = [];
     for (const width of [1440, 768, 390, 320]) {
       const page = await browser.newPage({viewport:{width, height:844}, reducedMotion:'reduce'});
+      await page.addInitScript(() => sessionStorage.setItem('portfolio:welcome-seen', '1'));
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(base);
-      // Keep the entire hero photograph visible, including the nameplate at its foot.
+      // Keep the complete illustration visible inside its decorative frame.
       const heroImage = page.locator('.hero-image img');
       await heroImage.evaluate(image => image.decode());
       assert.equal(await heroImage.evaluate(image => {
         const photo = image.getBoundingClientRect();
         const frame = image.closest('figure').getBoundingClientRect();
         const picture = image.parentElement.getBoundingClientRect();
-        return Math.abs(photo.width / photo.height - image.naturalWidth / image.naturalHeight) < .01
+        const style = getComputedStyle(image);
+        const contentWidth = photo.width - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth) - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const contentHeight = photo.height - parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth) - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+        return Math.abs(contentWidth / contentHeight - image.naturalWidth / image.naturalHeight) < .01
           && photo.bottom <= frame.bottom + 1 && photo.bottom <= picture.bottom + 1;
       }), true, `${width}px: the complete hero image must fit without clipping`);
       assert.deepEqual(await page.locator('.featured-grid h3').allTextContents(), expected);
@@ -43,6 +47,7 @@ const expected = ['PatientFlow Cloud', 'Life Preference', 'Gitlet', 'Procmon', '
       await page.goForward();
       await page.waitForFunction(() => document.querySelector('[data-filter=systems]').getAttribute('aria-pressed') === 'true');
       await page.locator('[data-filter=ai]').click();
+      if (await page.locator('.project-index:not([open])').count()) await page.locator('.project-index > summary').click();
       await page.locator('.project-shortcuts a[href="#life-preference"]').click();
       assert.equal(await page.locator('#life-preference').isVisible(), true);
       assert.equal(new URL(page.url()).searchParams.has('filter'), false);
@@ -63,12 +68,12 @@ const expected = ['PatientFlow Cloud', 'Life Preference', 'Gitlet', 'Procmon', '
       if (width <= 650) {
         await page.locator('#menu').click();
         assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'true');
-        assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '#now');
+        assert.equal(await page.evaluate(() => document.activeElement.getAttribute('href')), '#research');
         await page.keyboard.press('Escape');
         assert.equal(await page.evaluate(() => document.activeElement.id), 'menu');
         assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'false');
         await page.locator('#menu').click();
-        await page.locator('.hero-image').click();
+        await page.mouse.click(5, 800);
         assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'false');
         await page.locator('#menu').click();
         for (let tab = 0; tab < 6; tab++) await page.keyboard.press('Tab');
@@ -91,13 +96,19 @@ const expected = ['PatientFlow Cloud', 'Life Preference', 'Gitlet', 'Procmon', '
       await page.close();
       console.log(`${width}px: filters, browser history, deep links, menu focus, and scroll navigation passed`);
     }
-    for (const design of ['academic', 'editorial', 'bento', 'simplefolio', 'ink']) {
+    // Retired theme bookmarks still open the current site and preserve usable filters.
+    {
       const page = await browser.newPage({viewport:{width:390, height:844}, reducedMotion:'reduce'});
+      await page.addInitScript(() => sessionStorage.setItem('portfolio:welcome-seen', '1'));
       page.on('pageerror', error => errors.push(error.message));
-      await page.goto(`${base}?design=${design}&filter=ai`);
+      await page.goto(`${base}?design=simplefolio&filter=ai&ref=bookmark`);
+      assert.equal(await page.locator('html').getAttribute('data-design'), 'ink');
+      assert.equal(new URL(page.url()).searchParams.has('design'), false);
+      assert.equal(new URL(page.url()).searchParams.get('ref'), 'bookmark');
       assert.equal(await page.locator('.project-card:visible').count(), 2);
+      if (await page.locator('.project-index:not([open])').count()) await page.locator('.project-index > summary').click();
       await page.locator('.project-shortcuts a[href="#gitlet"]').click();
-      assert.equal(new URL(page.url()).searchParams.get('design'), design);
+      assert.equal(new URL(page.url()).searchParams.has('design'), false);
       assert.equal(await page.locator('#gitlet').isVisible(), true);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       await page.close();
@@ -112,6 +123,6 @@ const expected = ['PatientFlow Cloud', 'Life Preference', 'Gitlet', 'Procmon', '
     assert.equal(await noJS.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await noJS.close();
     assert.deepEqual(errors, []);
-    console.log('All design variants and navigation without JavaScript passed; no script errors.');
+    console.log('Retired theme bookmarks and navigation without JavaScript passed; no script errors.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

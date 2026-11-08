@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Project evidence — Shandong He</title>
-<meta name="description" content="Implementation notes and source evidence for six selected software projects by Shandong He.">
-<meta name="theme-color" content="#111719">
+<title>Project notes — Shandong He</title>
+<meta name="description" content="How six of Shandong He's software projects work: design decisions, implementation details, and what still needs work.">
+<meta name="theme-color" content="#f5f2ea">
 <link rel="icon" href="assets/favicon.svg?v=monochrome-20261009" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=20261106-cinema">
-<script src="navigation.js?v=20261107-soft-aura" defer></script>
-<script src="project-notes.js?v=20261015-phd" defer></script>
-<link rel="stylesheet" href="simplefolio.css?v=20261015-phd">
+<script src="navigation.js?v=20261108-interactive" defer></script>
+<script src="effects.js?v=20261108-interactive" defer></script>
+<script src="project-notes.js?v=20261108-interactive" defer></script>
+<link rel="stylesheet" href="shanhai.css?v=20261108-interactive">
 <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="ink.css?v=20261107-soft-aura">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -22,9 +21,9 @@
 </header>
 <main id="main" class="case-main">
 <section class="case-hero">
-<p class="eyebrow">PROJECT EVIDENCE / 01—06</p>
+<p class="eyebrow">BEHIND THE PROJECTS / 01—06</p>
 <h1>Project notes.</h1>
-<p>Design choices, source evidence, and implementation notes for six featured projects. Follow each workflow from its entry point to storage, messaging, monitoring, or export.</p>
+<p>A closer look at how these projects work, the decisions behind them, and the parts I'd like to improve. I've included links to the code wherever it's public.</p>
 <ul class="project-shortcuts" aria-label="Implementation notes">
 <li><a href="#patientflow">01 PatientFlow Cloud</a></li>
 <li><a href="#life-preference">02 Life Preference</a></li>
@@ -39,8 +38,8 @@
 <div class="case-heading"><span class="eyebrow">01 / BACKEND SYSTEM</span><h2 id="patient-title">PatientFlow Cloud</h2><p>A Spring Boot microservices project spanning patient records, billing, analytics, and authentication.</p></div>
 <div class="case-facts">
 <article><span class="small-label">IMPLEMENTATION</span><p>An API gateway routes requests and validates JWTs; patient and billing services use gRPC, while analytics consumes Kafka events.</p></article>
-<article><span class="small-label">ENGINEERING CHOICE</span><p>The repository separates services and includes Docker and AWS infrastructure configuration. Synchronous calls and asynchronous events serve different workflow needs.</p></article>
-<article><span class="small-label">SOURCE &amp; SCOPE</span><p>The repository contains separate service modules, integration tests, and Docker and AWS infrastructure configuration. These notes cover the implemented architecture and repository structure.</p></article>
+<article><span class="small-label">DESIGN CHOICES</span><p>Each service has its own module. gRPC handles direct calls between services, while Kafka carries events to analytics. Docker and AWS configuration live alongside the application code.</p></article>
+<article><span class="small-label">IN THE REPOSITORY</span><p>The service modules, integration tests, and infrastructure configuration are linked below. Together, they show how the pieces of this backend fit together.</p></article>
 </div>
 <div class="case-links"><a href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/PatientFlow-Cloud/tree/main/integration-tests" target="_blank" rel="noopener noreferrer">Integration tests ↗</a><a href="https://github.com/lorendw7/PatientFlow-Cloud/tree/main/infrastructure" target="_blank" rel="noopener noreferrer">Infrastructure config ↗</a></div>
 </section>
@@ -49,8 +48,8 @@
 <div class="case-heading"><span class="eyebrow">02 / REDIS &amp; BACKEND APPLICATION</span><h2 id="life-title">Life Preference</h2><p>A Spring Boot merchant-review learning project based on the Heima Dianping course, exploring Redis through login, caching, and coupon flash sales.</p></div>
 <div class="case-facts">
 <article><span class="small-label">LOGIN &amp; CACHING</span><p>Redis stores shared sessions, with interceptors checking login state. Merchant queries use Cache Aside caching with update and expiration handling.</p></article>
-<article><span class="small-label">ASYNCHRONOUS ORDERS</span><p>Requests execute Lua purchase validation. A background Redis Streams consumer creates orders using a Redisson user lock, a duplicate-order check, and a MySQL transaction. The consumer includes ACK and pending-list handling.</p></article>
-<article><span class="small-label">SOURCE &amp; PRACTICE</span><p>The flash-sale script, order service, and database schema document the course-based implementation. The worker uses a single-thread executor and a fixed consumer identity; multi-worker scaling would require further design and testing.</p></article>
+<article><span class="small-label">ASYNCHRONOUS ORDERS</span><p>A Lua script validates each purchase request. A background Redis Streams consumer then creates the order using a Redisson user lock, a duplicate-order check, and a MySQL transaction. It also handles acknowledgments and pending messages.</p></article>
+<article><span class="small-label">ROOM TO IMPROVE</span><p>The flash-sale script, order service, and database schema follow the course implementation. The worker uses a single-thread executor and a fixed consumer identity, so running multiple workers would need further design and testing.</p></article>
 </div>
 <div class="case-links"><a href="https://github.com/lorendw7/Life-Preference" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/Life-Preference/blob/main/backend/hm-dianping/src/main/java/com/hmdp/service/impl/VoucherOrderServiceImpl.java" target="_blank" rel="noopener noreferrer">Order processing ↗</a><a href="https://github.com/lorendw7/Life-Preference/blob/main/backend/hm-dianping/src/main/resources/seckill.lua" target="_blank" rel="noopener noreferrer">Flash-sale Lua script ↗</a></div>
 </section>
@@ -60,7 +59,7 @@
 <div class="case-facts">
 <article><span class="small-label">SNAPSHOTS &amp; STORAGE</span><p>Blobs hold file contents; commits map file names to blob IDs and store parent references. Serialized objects are persisted under SHA-1 IDs, with separate addition and removal staging areas.</p></article>
 <article><span class="small-label">GRAPHS &amp; STATE</span><p>Branch references locate commits. Graph traversal collects common ancestors; snapshot comparisons identify changes and produce conflict markers. Push, fetch, and pull work with another local repository directory, not Git network protocols.</p></article>
-<article><span class="small-label">VERIFICATION &amp; SCOPE</span><p>Local design notes and source were reviewed, then compiled in an isolated directory to check basic commit and branch flows. Known follow-up work includes branch-reference updates during merging and fast-forward behavior. The source repository is not currently public.</p></article>
+<article><span class="small-label">CHECKS &amp; LIMITS</span><p>The local source was compiled in an isolated directory to check basic commit and branch flows. Branch-reference updates during merging and fast-forward behavior still need work. The source repository is not currently public.</p></article>
 </div>
 </section>
 
@@ -69,28 +68,28 @@
 <div class="case-facts">
 <article><span class="small-label">PROCESS DATA</span><p>The program scans numeric directories in <code>/proc</code>, combines process state and CPU counters from <code>/proc/&lt;pid&gt;/stat</code> with resident memory and ownership from <code>/proc/&lt;pid&gt;/status</code>, and resolves user names locally.</p></article>
 <article><span class="small-label">SAMPLING &amp; DISPLAY</span><p>Two snapshots turn cumulative jiffies into per-process CPU percentages. Results can be sorted by CPU or resident memory and rendered as a continuously refreshed view or a single command-line snapshot.</p></article>
-<article><span class="small-label">SCOPE</span><p>The implementation targets Linux and WSL, depends only on C and POSIX facilities, and uses a small Make build. It is deliberately an educational monitor rather than a replacement for the wider feature set of <code>top</code> or <code>htop</code>.</p></article>
+<article><span class="small-label">SCOPE</span><p>This is a learning project for Linux and WSL, built with C, POSIX facilities, and a small Makefile. It covers the basics of process monitoring; tools such as <code>top</code> and <code>htop</code> offer a much wider set of features.</p></article>
 </div>
 <div class="case-links"><a href="https://github.com/lorendw7/Procmon" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/Procmon/blob/main/src/procmon.c" target="_blank" rel="noopener noreferrer">Implementation ↗</a><a href="https://github.com/lorendw7/Procmon/blob/main/Makefile" target="_blank" rel="noopener noreferrer">Build rules ↗</a></div>
 </section>
 
 <section class="case-study" id="agent-skills" aria-labelledby="agent-title">
-<div class="case-heading"><span class="eyebrow">05 / FULL-STACK APPLICATION</span><h2 id="agent-title">Agent Skills Manager</h2><p>Create, manage, and publicly share Markdown-based agent skills.</p></div>
+<div class="case-heading"><span class="eyebrow">05 / FULL-STACK APPLICATION</span><h2 id="agent-title">Agent Skills Manager</h2><p>A workspace for writing Markdown agent skills and sharing them through a public gallery.</p></div>
 <div class="case-facts">
 <article><span class="small-label">IMPLEMENTATION</span><p>Next.js pages and routes handle skill creation, editing, account management, and public display; Prisma persists data in PostgreSQL.</p></article>
-<article><span class="small-label">ENGINEERING CHOICE</span><p>The repository documents bcrypt password hashing, httpOnly-cookie authentication, and ISR for the public skills gallery.</p></article>
-<article><span class="small-label">SOURCE &amp; SCOPE</span><p>The app routes, Prisma schema, and README show how skills move from authenticated editing to the public gallery. These notes cover the application flow and documented authentication design.</p></article>
+<article><span class="small-label">DESIGN CHOICES</span><p>The documented authentication design uses bcrypt password hashing and httpOnly cookies. The public skills gallery uses incremental static regeneration (ISR).</p></article>
+<article><span class="small-label">IN THE REPOSITORY</span><p>Start with the app routes to follow the editing and publishing flow, then look at the Prisma schema for the data model. The README explains the authentication design.</p></article>
 </div>
 <div class="case-links"><a href="https://github.com/lorendw7/Agent-Skills-Manager" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/Agent-Skills-Manager/tree/main/app" target="_blank" rel="noopener noreferrer">App routes ↗</a><a href="https://github.com/lorendw7/Agent-Skills-Manager/tree/main/prisma" target="_blank" rel="noopener noreferrer">Data model ↗</a></div>
 </section>
 
 <section class="case-study" id="inkline" aria-labelledby="inkline-title">
 <div class="case-heading"><span class="eyebrow">06 / BROWSER PRODUCT</span><h2 id="inkline-title">Inkline</h2><p>Open a PDF, draw and place a signature, then export the document in the browser.</p></div>
-<figure class="case-image"><img src="assets/projects/inkline-1280.webp" alt="Inkline's browser interface with a sample PDF and signature placement controls" width="1280" height="800" loading="lazy"><figcaption>Inkline · original-color interface capture with a synthetic sample document.</figcaption></figure>
+<figure class="case-image"><img src="assets/projects/inkline-1280.webp" alt="Inkline's browser interface with a sample PDF and signature placement controls" width="1280" height="800" loading="lazy"><figcaption>Adding a signature in Inkline, using a sample document.</figcaption></figure>
 <div class="case-facts">
 <article><span class="small-label">IMPLEMENTATION</span><p>PDF.js renders pages to canvas; pdf-lib embeds signatures in PDF page coordinates. Placement survives viewport resizing.</p></article>
-<article><span class="small-label">ENGINEERING CHOICE</span><p>Files stay in the browser tab. The production Content Security Policy uses connect-src 'none' to block script-initiated network requests.</p></article>
-<article><span class="small-label">SOURCE &amp; SCOPE</span><p>The live app demonstrates the import-to-export flow and the architecture notes explain it. Rotated and encrypted PDFs are outside the supported scope.</p></article>
+<article><span class="small-label">DESIGN CHOICES</span><p>Files stay in the browser tab. The production Content Security Policy uses <code>connect-src 'none'</code> to block script-initiated network requests.</p></article>
+<article><span class="small-label">TRY IT &amp; READ MORE</span><p>The live app lets you try the full flow, from opening a PDF to downloading the signed file. The architecture notes explain how it works. Rotated and encrypted PDFs are not supported.</p></article>
 </div>
 <div class="case-links"><a href="https://lorendw7.github.io/inkline/" target="_blank" rel="noopener noreferrer">Live app ↗</a><a href="https://github.com/lorendw7/inkline" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://github.com/lorendw7/inkline/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture notes ↗</a></div>
 </section>
