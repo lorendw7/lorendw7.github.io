@@ -43,9 +43,71 @@
   let lightY = 0;
   let activeSurface = null;
   let surfaceNeedsPaint = false;
+  // A small reusable pool keeps a moving pointer from building an endless trail.
+  const ripples = Array.from({length:5}, () => ({node:decoration('water-ripple'), animation:null}));
+  let nextRipple = 0;
+  let lastRippleX = null;
+  let lastRippleY = null;
+  let lastRippleTime = 0;
+  let rippleTravel = 0;
 
   function enabled() {
-    return finePointer.matches && !reducedMotion.matches && !document.hidden;
+    return finePointer.matches && !reducedMotion.matches && !document.hidden
+      && !document.documentElement.matches('.welcome-open, .image-viewer-open');
+  }
+
+  function clearRipples() {
+    ripples.forEach(ripple => {
+      ripple.animation?.cancel();
+      ripple.animation = null;
+      ripple.node.remove();
+    });
+    lastRippleX = lastRippleY = null;
+    lastRippleTime = rippleTravel = 0;
+  }
+
+  function rippleFromMotion(time) {
+    if (typeof Element.prototype.animate !== 'function') return;
+    if (lastRippleX === null) {
+      lastRippleX = pointerX;
+      lastRippleY = pointerY;
+      lastRippleTime = time;
+      return;
+    }
+    const dx = pointerX - lastRippleX;
+    const dy = pointerY - lastRippleY;
+    lastRippleX = pointerX;
+    lastRippleY = pointerY;
+    const distance = Math.hypot(dx, dy);
+    if (distance < 1) return;
+    rippleTravel = Math.min(140, rippleTravel + distance);
+    if (time - lastRippleTime < 280 || rippleTravel < 56) return;
+    lastRippleTime = time;
+    rippleTravel = 0;
+
+    const localLight = activeSurface?.querySelector(':scope > .surface-light');
+    const host = localLight || aura;
+    const bounds = localLight ? activeSurface.getBoundingClientRect() : {left:0, top:0};
+    const ripple = ripples[nextRipple];
+    nextRipple = (nextRipple + 1) % ripples.length;
+    ripple.animation?.cancel();
+    ripple.node.style.left = `${pointerX - bounds.left}px`;
+    ripple.node.style.top = `${pointerY - bounds.top}px`;
+    host.append(ripple.node);
+    const tilt = Math.max(-10, Math.min(10, dy / Math.max(1, Math.abs(dx)) * 8));
+    const transform = scale => `translate(-50%, -50%) rotate(${tilt.toFixed(1)}deg) scale(${scale})`;
+    const animation = ripple.node.animate([
+      {transform:transform(.4), opacity:0},
+      {transform:transform(.64), opacity:.34, offset:.18},
+      {transform:transform(1.2), opacity:.16, offset:.6},
+      {transform:transform(1.75), opacity:0}
+    ], {duration:1300, easing:'cubic-bezier(.22,.61,.36,1)'});
+    ripple.animation = animation;
+    animation.onfinish = () => {
+      if (ripple.animation !== animation) return;
+      ripple.node.remove();
+      ripple.animation = null;
+    };
   }
 
   function setSurface(surface) {
@@ -62,6 +124,7 @@
     pointerPresent = false;
     surfaceNeedsPaint = false;
     setSurface(null);
+    clearRipples();
     aura.classList.remove('is-visible');
   }
 
@@ -116,6 +179,7 @@
     pointerPresent = true;
     setSurface(event.target instanceof Element ? event.target.closest('.has-surface-light') : null);
     surfaceNeedsPaint = Boolean(activeSurface);
+    rippleFromMotion(event.timeStamp);
     schedulePaint();
   }, {passive: true});
 
@@ -131,7 +195,13 @@
 
   // Scrolling clears the local highlight rather than illuminating a card
   // that has moved away from the pointer. The viewport light stays in place.
-  window.addEventListener('scroll', () => setSurface(null), {passive: true});
+  window.addEventListener('scroll', () => {
+    setSurface(null);
+    clearRipples();
+  }, {passive: true});
+  document.addEventListener('toggle', event => {
+    if (event.target instanceof Element && event.target.matches('dialog[open]')) stopLighting();
+  }, true);
   document.addEventListener('keydown', () => {
     stopLighting();
   });

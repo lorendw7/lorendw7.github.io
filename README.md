@@ -26,7 +26,7 @@ The site uses plain HTML, CSS, and JavaScript. It has no build step, application
 
 Both pages share a dark ocean palette: deep blue backgrounds, soft white text, clear blue accents, and a little warm gold. Subtle blue highlights echo the sea in the existing illustrations. The layout uses the spacing and typography of a personal journal, with landscape illustrations and clear sections for research and projects. There is no theme switcher. Old design parameters are removed while project filters and section links remain usable. The full seaside image and its nameplate are kept visible on desktop and mobile.
 
-Layered blue pointer lighting follows the cursor across the background and reading surfaces. The light sits beneath text, stops updating when idle, and stays off on touch devices or with reduced motion enabled. The content remains readable without JavaScript.
+Soft, elongated reflections follow the cursor across the background and reading surfaces. Deliberate mouse movement leaves a few faint ripples that fade within 1.3 seconds; the trail uses at most five reusable elements. Light stays beneath the text, stops updating when idle, and stays off on touch devices or with reduced motion enabled. Rounded panels keep the reflections contained, with responsive inner spacing. The content remains readable without JavaScript.
 
 Projects can be searched by name, technology, or description alongside the category filters. Searches include additional projects, use shareable `q` URLs, and carry through to implementation notes and back. Clearing a search restores the previous archive disclosure. An empty result includes a reset action.
 
