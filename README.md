@@ -68,8 +68,9 @@ The checks cover desktop and mobile layouts, filters, history, section links, ke
 ## Content
 
 - Separate working features from plans, prototypes, and unmeasured results.
-- Kyudai LLM Context Bridge has a Go health endpoint. Model switching, memory, persistence, authentication, and Genkai evaluation are planned. Its demo uses synthetic data.
-- Cadence has a Flutter placeholder and native scaffolding. Scheduling, storage, and sharing are planned.
+- As of November 13, 2026, Kyudai LLM Context Bridge has a Go API foundation, Bearer authentication, and in-memory session creation, retrieval, and listing. Turn processing, model switching, memory, persistence, and research evaluation remain planned. Its website uses synthetic examples.
+- As of November 13, 2026, Cadence supports in-memory task input, validation, completion, deletion, undo, and title copying. Local saving and the full planner remain planned; Windows comes first, followed by Android.
+- Keep introductions brief, project descriptions factual, and contact language open to exchanging ideas.
 - The CANDAR 2026 / WANC paper is accepted and selected for a Best Paper Award. Presentation is required; proceedings are forthcoming.
 - Gitlet source is not public. Keep its implementation notes available.
 - Contact is through GitHub. CVs are available on request; private contact details and resume files are not published.

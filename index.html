@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shandong He — Systems, Software &amp; Scientific Computing</title>
-<meta name="description" content="Research, software projects, and learning notes from Shandong He, a master's student and Research Assistant at Kyushu University in Fukuoka, Japan.">
+<title>Shandong He — AI Research &amp; Software Systems</title>
+<meta name="description" content="Shandong He at Kyushu University: language model reliability, context continuity, and software systems. Research, working projects, and experiments in progress.">
 <meta name="theme-color" content="#0b1620">
 <link rel="canonical" href="https://lorendw7.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Shandong He — Systems, Software &amp; Scientific Computing">
+<meta property="og:title" content="Shandong He — AI Research &amp; Software Systems">
 <meta property="og:description" content="Language model research, software systems, and notes along the way. A personal portfolio by Shandong He at Kyushu University.">
 <meta property="og:url" content="https://lorendw7.github.io/">
 <meta property="og:image" content="https://lorendw7.github.io/assets/hero-seaside.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shandong He — Systems, Software &amp; Scientific Computing">
+<meta name="twitter:title" content="Shandong He — AI Research &amp; Software Systems">
 <meta name="twitter:description" content="Language model research, software systems, and notes along the way. A personal portfolio by Shandong He at Kyushu University.">
 <meta name="twitter:image" content="https://lorendw7.github.io/assets/hero-seaside.jpg">
 <link rel="icon" href="assets/favicon.svg?v=monochrome-20261009" type="image/svg+xml">
@@ -50,7 +50,7 @@
 <h1 id="hero-title"><span>Shandong</span> <em>He.</em></h1>
 <p class="hero-signature" lang="zh-Hans"><img src="assets/he-shandong-shoujin.svg" alt="何单东" width="340" height="104"></p>
 <p class="hero-role">Master's student &amp; Research Assistant</p>
-<p class="hero-intro">I study language models and build software to understand how things work. Here you'll find my research, the projects I've been building, and a few things I'm learning along the way.</p>
+<p class="hero-intro">I study language model reliability and build software, from research tools to backend services and web applications.</p>
 <div class="hero-links">
 <a class="button primary" href="#research"><span>Read my research</span><span aria-hidden="true">↓</span></a>
 <a class="button secondary" href="#projects"><span>Explore my work</span><span aria-hidden="true">↗</span></a>
@@ -265,16 +265,16 @@
 <div class="now-card__top"><span>01 / RA RESEARCH</span><span class="status-pill">EARLY PROTOTYPE</span></div>
 <h3><a href="https://lorendw7.github.io/kyudai-llm-context-bridge/" target="_blank" rel="noopener noreferrer">Kyudai LLM Context Bridge</a></h3>
 <p>I'm exploring how to carry useful context from one language model to another, with plans for source-linked memory and separate user and laboratory scopes.</p>
-<div class="now-card__facts"><span><b>Built</b> Go health endpoint and test; architecture and evaluation plan</span><span><b>Next</b> Model switching, memory integration, and Genkai evaluation</span></div>
-<details class="scope-details"><summary>Architecture &amp; current limits</summary><p>Planned stack: Go, Ollama, and a Python Mem0 OSS worker. Persistence and authentication are not implemented. The website demo uses synthetic data; token savings and model quality have not been measured. This independent RA project is not an official university service.</p></details>
+<div class="now-card__facts"><span><b>Built</b> Go API foundation, Bearer authentication, and session creation, retrieval, and listing</span><span><b>Next</b> Turn processing, model integration, and context-continuity experiments</span></div>
+<details class="scope-details"><summary>Architecture &amp; current limits</summary><p>November 13, 2026: sessions are in memory; responses contain metadata. Model switching, memory, persistence, and the research UI remain planned. The design uses Go, Ollama, and Python/Mem0. Website examples are synthetic; quality and token savings are unmeasured. Not an official university service.</p></details>
 <div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/kyudai-llm-context-bridge/" target="_blank" rel="noopener noreferrer">Project website ↗</a><a class="project-demo secondary" href="https://github.com/lorendw7/kyudai-llm-context-bridge" target="_blank" rel="noopener noreferrer">Source &amp; plan ↗</a></div>
 </article>
 <article class="now-card now-card--platform" id="cadence">
 <div class="now-card__top"><span>02 / PERSONAL SOFTWARE</span><span class="status-pill">IN DEVELOPMENT</span></div>
 <h3><a href="https://lorendw7.github.io/Cadence/" target="_blank" rel="noopener noreferrer">Cadence</a></h3>
-<p>An early desktop-planner project for keeping courses and personal plans in one place.</p>
-<div class="now-card__facts"><span><b>Built</b> Flutter Today placeholder, widget test, and native scaffolding</span><span><b>Next</b> Course planning, local storage, and timetable import/export</span></div>
-<details class="scope-details"><summary>Platforms &amp; current limits</summary><p>Planned for Windows, Linux, and macOS. Scheduling, storage, and sharing are not implemented, and no feature-complete release is available. The website presents the design and roadmap.</p></details>
+<p>A local planner for work and study, built while learning Flutter and Dart.</p>
+<div class="now-card__facts"><span><b>Built</b> Task input and validation, completion, deletion, undo, and title copying</span><span><b>Next</b> Local saving and the Today, Week, and Tasks planning flow</span></div>
+<details class="scope-details"><summary>Platforms &amp; current limits</summary><p>November 13, 2026: tasks stay in memory; storage and the full planner remain planned. Windows first, then Android. The website shows the design, not a released app.</p></details>
 <div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/Cadence/" target="_blank" rel="noopener noreferrer">Project website ↗</a><a class="project-demo secondary" href="https://github.com/lorendw7/Cadence" target="_blank" rel="noopener noreferrer">Source &amp; plan ↗</a></div>
 </article>
 </div>
@@ -336,7 +336,7 @@
 <div class="about-intro">
 <p class="eyebrow"><span class="chapter-seal" aria-hidden="true">IV</span>04 / ABOUT</p>
 <h2 id="about-title">A little background.</h2>
-<p>I'm pursuing an M.S. in Information Science and Electrical Engineering at Kyushu University. My interests bring together software systems, scientific computing, and language models.</p>
+<p>I'm pursuing an M.S. in Information Science and Electrical Engineering at Kyushu University. I work on language models, software systems, and reproducible experiments.</p>
 <img class="portrait" src="assets/portrait.png" alt="Illustrated portrait of Shandong He" width="96" height="96" loading="lazy">
 </div>
 <ol class="experience-list" aria-label="Work and education timeline">
@@ -406,12 +406,12 @@
 </section>
 <section class="contact-section" id="contact">
 <p class="eyebrow"><span class="chapter-seal" aria-hidden="true">VI</span>06 / CONTACT</p>
-<h2>Let's talk research.</h2>
+<h2>Let's compare notes.</h2>
 <p class="contact-location"><span aria-hidden="true">◷</span> Fukuoka, Japan <span class="contact-timezone">JST · UTC+9</span></p>
 <div class="contact-details">
-<p>I'm looking for PhD opportunities in systems and language models. If your research overlaps with mine, I'd be glad to connect and exchange ideas.</p>
+<p>Interested in language models or useful software? I'd be glad to exchange ideas.</p>
 <dl class="phd-facts">
-<div><dt>Research interests</dt><dd>Systems &amp; LLM</dd></div>
+<div><dt>Interests</dt><dd>Language models &amp; software systems</dd></div>
 <div><dt>Expected M.S. completion</dt><dd>March 2028 · Kyushu University</dd></div>
 </dl>
 <div class="contact-actions">
