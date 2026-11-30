@@ -68,9 +68,11 @@ The checks cover desktop and mobile layouts, filters, history, section links, ke
 ## Content
 
 - Separate working features from plans, prototypes, and unmeasured results.
-- As of November 13, 2026, Kyudai LLM Context Bridge has a Go API foundation, Bearer authentication, and in-memory session creation, retrieval, and listing. Turn processing, model switching, memory, persistence, and research evaluation remain planned. Its website uses synthetic examples.
-- As of November 13, 2026, Cadence supports in-memory task input, validation, completion, deletion, undo, and title copying. Local saving and the full planner remain planned; Windows comes first, followed by Android.
-- As of November 30, 2026, Pylox is in the design stage: its language draft, architecture, and roadmap are written, but no lexer, parser, interpreter, or tests exist yet. Describe it as a design, not a runnable language.
+- As of November 27, 2026, Kyudai LLM Context Bridge has a Go API foundation, Bearer authentication, in-memory session creation, retrieval, and listing, a model allowlist, and a turn state machine with replay checks (lessons L1–L3 and L4-1 to L4-3). Concurrent turn admission, model switching, memory, persistence, the CLI, and research evaluation remain planned; the research UI comes after CLI and API verification. Its website uses synthetic examples.
+- As of November 28, 2026, Cadence supports in-memory task input, validation, completion, deletion, undo, and title copying. Local saving and the full planner remain planned; an Android self-use edition comes first, developed on Windows.
+- As of November 30, 2026, Pylox is in the design stage: its language draft, architecture, lesson plan, and project website exist, but no lexer, parser, interpreter, or tests exist yet. Describe it as a design, not a runnable language.
+- As of November 30, 2026, Tinyjson has token kinds, token data, and token tests only; MiniKV has a CMake scaffold and roadmap with no storage code; BalloonBarrage has a published v0.1.0-demo.17 pre-release (Windows; the macOS build is untested on a real Mac).
+- First Agent and Knowledge Graph Generator are small beginner AI projects; describe them at that scale.
 - Keep introductions brief, project descriptions factual, and contact language open to exchanging ideas.
 - The CANDAR 2026 / WANC paper received the WANC Best Paper Award after it was presented at the symposium; proceedings are forthcoming.
 - Gitlet source is not public. Keep its implementation notes available.

@@ -64,7 +64,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8765/';
     assert.equal(await noJS.locator('.project-search').isVisible(), false);
     assert.equal(await noJS.locator('#project-empty').isVisible(), false);
     await noJS.locator('#more-projects summary').click();
-    assert.equal(await noJS.locator('.project-card:visible').count(), 11);
+    assert.equal(await noJS.locator('.project-card:visible').count(), 13);
     await noJS.close();
     assert.deepEqual(errors, []);
     console.log('Search degrades cleanly without JavaScript; no script errors.');

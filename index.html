@@ -138,7 +138,7 @@
 <button type="button" data-filter="ai" aria-pressed="false">AI Applications</button>
 <button type="button" data-filter="creative" aria-pressed="false">Creative</button>
 </div>
-<p id="project-count" aria-live="polite">Showing 6 of 11 projects</p>
+<p id="project-count" aria-live="polite">Showing 6 of 13 projects</p>
 <div id="project-empty" class="project-empty" hidden>
 <p>No projects found. Try a different keyword or browse all projects.</p>
 <button type="button" id="reset-project-search" class="button secondary">Show all projects</button>
@@ -204,12 +204,12 @@
 </article>
 </div>
 <details class="more-projects" id="more-projects">
-<summary><span>More projects (5)</span><span aria-hidden="true">＋</span></summary>
+<summary><span>More projects (7)</span><span aria-hidden="true">＋</span></summary>
 <div class="project-grid archive-grid">
 <article class="project-card systems-card" data-category="systems">
 <div class="project-top"><span>07 / STORAGE ENGINE STUDY</span><span>↗</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/MiniKV" target="_blank" rel="noopener noreferrer">MiniKV</a></h3>
-<p>A C++20 storage study with CMake and ownership exercises. WAL, memtables, SSTables, and compaction remain planned.</p>
+<p>A planned LSM-tree key-value store in C++20. So far it has a CMake scaffold and a roadmap; the WAL, memtable, SSTables, and compaction are not written yet.</p>
 <div class="tags"><span>C++20</span><span>CMake</span><span>Storage systems</span></div>
 </article>
 <article class="project-card ai-card" data-category="ai">
@@ -224,8 +224,20 @@
 <p>Save notes to your account, then ask questions about them with DeepSeek. Answers draw on the notes you've written.</p>
 <div class="tags"><span>Next.js</span><span>Supabase</span><span>DeepSeek</span></div>
 </article>
+<article class="project-card ai-card" data-category="ai" id="knowledge-graph-generator">
+<div class="project-top"><span>10 / KNOWLEDGE GRAPHS</span><span>↗</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/Knowledge-Graph-Generator" target="_blank" rel="noopener noreferrer">Knowledge Graph Generator</a></h3>
+<p>Turns text into an interactive knowledge graph with GPT-4o and LangChain's graph transformer, with optional node-type limits and a Streamlit page.</p>
+<div class="tags"><span>Python</span><span>LangChain</span><span>Streamlit</span></div>
+</article>
+<article class="project-card ai-card" data-category="ai" id="first-agent">
+<div class="project-top"><span>11 / RETRIEVAL</span><span>↗</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/First_Agent" target="_blank" rel="noopener noreferrer">First Agent</a></h3>
+<p>My first local RAG program: restaurant reviews are embedded with Ollama and stored in Chroma, and the five closest reviews go to Gemma 3 to answer a question.</p>
+<div class="tags"><span>LangChain</span><span>Ollama</span><span>Chroma</span></div>
+</article>
 <article class="project-card creative-card" data-category="creative" data-live id="starry-eyes">
-<div class="project-top"><span>10 / CREATIVE CODING</span><span class="live-badge">Live website</span></div>
+<div class="project-top"><span>12 / CREATIVE CODING</span><span class="live-badge">Live website</span></div>
 <h3><a class="project-link" href="https://starry-eyes.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Starry-Eyes live website (opens in a new tab)">Starry-Eyes</a></h3>
 <p>Interactive 3D artwork with an audio-reactive starfield and cinematic camera movement. Recipient access is required.</p>
 <div class="tags"><span>Three.js</span><span>WebGL</span><span>Web Audio</span></div>
@@ -237,9 +249,9 @@
 <div class="project-actions"><a class="project-demo live-cta" href="https://starry-eyes.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Explore Starry-Eyes (opens in a new tab)"><span>Open live website</span><span class="link-arrow" aria-hidden="true">↗</span></a></div>
 </article>
 <article class="project-card creative-card" data-category="creative" data-live id="balloonshooter">
-<div class="project-top"><span>11 / GAME DEVELOPMENT</span><span>IN DEVELOPMENT</span></div>
+<div class="project-top"><span>13 / GAME DEVELOPMENT</span><span>IN DEVELOPMENT</span></div>
 <h3><a class="project-link" href="https://lorendw7.github.io/BalloonBarrage/en/" target="_blank" rel="noopener noreferrer" aria-label="BalloonBarrage project website (opens in a new tab)">BalloonShooter / BalloonBarrage</a></h3>
-<p>A Unity / C# rhythm-shooter prototype with aiming, scoring, and audiovisual feedback. Rhythm judgement is in progress; no public Windows demo is available.</p>
+<p>A Unity / C# music-and-paint shooter: pop balloons to the beat and paint the studio. A Windows demo build is published as a pre-release; an explorable music town is still being planned.</p>
 <div class="tags"><span>Unity</span><span>C#</span><span>Input System</span></div>
 <a class="project-mark live-preview website-preview" href="https://lorendw7.github.io/BalloonBarrage/en/" target="_blank" rel="noopener noreferrer" aria-label="Open BalloonBarrage website (opens in a new tab)">
 <span class="preview-address"><span class="preview-dots" aria-hidden="true">● ● ●</span><span>lorendw7.github.io/BalloonBarrage</span><span aria-hidden="true">↗</span></span>
@@ -265,8 +277,8 @@
 <div class="now-card__top"><span>01 / RA RESEARCH</span><span class="status-pill">EARLY PROTOTYPE</span></div>
 <h3><a href="https://lorendw7.github.io/kyudai-llm-context-bridge/" target="_blank" rel="noopener noreferrer">Kyudai LLM Context Bridge</a></h3>
 <p>I'm exploring how to carry useful context from one language model to another, with plans for source-linked memory and separate user and laboratory scopes.</p>
-<div class="now-card__facts"><span><b>Built</b> Go API foundation, Bearer authentication, and session creation, retrieval, and listing</span><span><b>Next</b> Turn processing, model integration, and context-continuity experiments</span></div>
-<details class="scope-details"><summary>Architecture &amp; current limits</summary><p>November 13, 2026: sessions are in memory; responses contain metadata. Model switching, memory, persistence, and the research UI remain planned. The design uses Go, Ollama, and Python/Mem0. Website examples are synthetic; quality and token savings are unmeasured. Not an official university service.</p></details>
+<div class="now-card__facts"><span><b>Built</b> Go API with Bearer authentication, owner-scoped sessions, a model allowlist, and a turn state machine with replay checks</span><span><b>Next</b> Concurrent turn admission and switching A → B → A with test models</span></div>
+<details class="scope-details"><summary>Architecture &amp; current limits</summary><p>November 27, 2026: sessions are in memory; responses contain metadata. Model switching, memory, persistence, and a command-line client remain planned. The plan verifies the work through the CLI and API first and adds a research UI afterwards. The design uses Go, Ollama, and Python/Mem0. Website examples are synthetic; quality and token savings are unmeasured. Not an official university service.</p></details>
 <div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/kyudai-llm-context-bridge/" target="_blank" rel="noopener noreferrer">Project website ↗</a><a class="project-demo secondary" href="https://github.com/lorendw7/kyudai-llm-context-bridge" target="_blank" rel="noopener noreferrer">Source &amp; plan ↗</a></div>
 </article>
 <article class="now-card now-card--platform" id="cadence">
@@ -274,7 +286,7 @@
 <h3><a href="https://lorendw7.github.io/Cadence/" target="_blank" rel="noopener noreferrer">Cadence</a></h3>
 <p>A local planner for work and study, built while learning Flutter and Dart.</p>
 <div class="now-card__facts"><span><b>Built</b> Task input and validation, completion, deletion, undo, and title copying</span><span><b>Next</b> Local saving and the Today, Week, and Tasks planning flow</span></div>
-<details class="scope-details"><summary>Platforms &amp; current limits</summary><p>November 13, 2026: tasks stay in memory; storage and the full planner remain planned. Windows first, then Android. The website shows the design, not a released app.</p></details>
+<details class="scope-details"><summary>Platforms &amp; current limits</summary><p>November 28, 2026: tasks stay in memory; storage and the full planner remain planned. An Android edition for my own use comes first, developed on Windows. The website shows the design, not a released app.</p></details>
 <div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/Cadence/" target="_blank" rel="noopener noreferrer">Project website ↗</a><a class="project-demo secondary" href="https://github.com/lorendw7/Cadence" target="_blank" rel="noopener noreferrer">Source &amp; plan ↗</a></div>
 </article>
 </div>
@@ -313,24 +325,24 @@
 <a class="project-demo" href="https://github.com/lorendw7/nodepulse" target="_blank" rel="noopener noreferrer">Repository &amp; build status ↗</a>
 </article>
 <article class="now-card now-card--platform">
-<div class="now-card__top"><span>04 / MODERN C++</span><span class="status-pill">MODEL FIRST</span></div>
+<div class="now-card__top"><span>04 / MODERN C++</span><span class="status-pill">TOKENS FIRST</span></div>
 <h3><a href="https://github.com/lorendw7/Tinyjson" target="_blank" rel="noopener noreferrer">Tinyjson</a></h3>
-<p>A C++20 JSON study with six value types. Parsing, serialization, and broader tests remain planned.</p>
-<div class="now-card__facts"><span><b>Built</b> Value types and CMake foundation</span><span><b>Next</b> Lexer, parser, serializer, tests</span></div>
+<p>A small JSON parser in C++20, built one step at a time. The lexer, parser, and serializer remain planned.</p>
+<div class="now-card__facts"><span><b>Built</b> Token kinds, token data, and their tests</span><span><b>Next</b> Lexer, recursive parser, serializer</span></div>
 <a class="project-demo" href="https://github.com/lorendw7/Tinyjson" target="_blank" rel="noopener noreferrer">Repository &amp; learning path ↗</a>
 </article>
 <article class="now-card now-card--platform" id="pylox">
 <div class="now-card__top"><span>05 / PROGRAMMING LANGUAGES</span><span class="status-pill">DESIGN STAGE</span></div>
 <h3><a href="https://github.com/lorendw7/Pylox" target="_blank" rel="noopener noreferrer">Pylox</a></h3>
 <p>A small scripting language with a tree-walking interpreter in Python, inspired by Lox but with its own syntax. No code runs yet.</p>
-<div class="now-card__facts"><span><b>Built</b> Language draft, architecture, and roadmap</span><span><b>Next</b> Lexer, parser, interpreter, and REPL</span></div>
-<a class="project-demo" href="https://github.com/lorendw7/Pylox" target="_blank" rel="noopener noreferrer">Design docs &amp; roadmap ↗</a>
+<div class="now-card__facts"><span><b>Built</b> Language draft, architecture, lesson plan, and project website</span><span><b>Next</b> Lexer, parser, interpreter, and REPL</span></div>
+<div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/Pylox/" target="_blank" rel="noopener noreferrer">Project website ↗</a><a class="project-demo secondary" href="https://github.com/lorendw7/Pylox" target="_blank" rel="noopener noreferrer">Design docs &amp; roadmap ↗</a></div>
 </article>
 <article class="now-card now-card--science">
 <div class="now-card__top"><span>06 / SCIENTIFIC LEARNING</span><span class="status-pill status-pill--ready">REPRODUCIBLE SETUP</span></div>
 <h3><a href="https://github.com/lorendw7/Deep-Learning-For-Biology" target="_blank" rel="noopener noreferrer">Deep Learning for Biology</a></h3>
 <p>A reproducible workspace for biology experiments, with a pinned CPU environment and notebook preparation tools.</p>
-<div class="now-card__facts"><span><b>Built</b> Pinned environment and notebook tooling</span><span><b>Next</b> Run, compare, and document chapter experiments</span></div>
+<div class="now-card__facts"><span><b>Built</b> Pinned environment, notebook tooling, and a chapter 1 PyTorch starter</span><span><b>Next</b> Run, compare, and document chapter experiments</span></div>
 <a class="project-demo" href="https://github.com/lorendw7/Deep-Learning-For-Biology" target="_blank" rel="noopener noreferrer">Study repository ↗</a>
 </article>
 </div>
