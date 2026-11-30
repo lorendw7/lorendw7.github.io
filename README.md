@@ -72,7 +72,7 @@ The checks cover desktop and mobile layouts, filters, history, section links, ke
 - As of November 13, 2026, Cadence supports in-memory task input, validation, completion, deletion, undo, and title copying. Local saving and the full planner remain planned; Windows comes first, followed by Android.
 - As of November 30, 2026, Pylox is in the design stage: its language draft, architecture, and roadmap are written, but no lexer, parser, interpreter, or tests exist yet. Describe it as a design, not a runnable language.
 - Keep introductions brief, project descriptions factual, and contact language open to exchanging ideas.
-- The CANDAR 2026 / WANC paper is accepted and selected for a Best Paper Award. Presentation is required; proceedings are forthcoming.
+- The CANDAR 2026 / WANC paper received the WANC Best Paper Award after it was presented at the symposium; proceedings are forthcoming.
 - Gitlet source is not public. Keep its implementation notes available.
 - Contact is through GitHub. CVs are available on request; private contact details and resume files are not published.
 
