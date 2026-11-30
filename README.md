@@ -70,6 +70,7 @@ The checks cover desktop and mobile layouts, filters, history, section links, ke
 - Separate working features from plans, prototypes, and unmeasured results.
 - As of November 13, 2026, Kyudai LLM Context Bridge has a Go API foundation, Bearer authentication, and in-memory session creation, retrieval, and listing. Turn processing, model switching, memory, persistence, and research evaluation remain planned. Its website uses synthetic examples.
 - As of November 13, 2026, Cadence supports in-memory task input, validation, completion, deletion, undo, and title copying. Local saving and the full planner remain planned; Windows comes first, followed by Android.
+- As of November 30, 2026, Pylox is in the design stage: its language draft, architecture, and roadmap are written, but no lexer, parser, interpreter, or tests exist yet. Describe it as a design, not a runnable language.
 - Keep introductions brief, project descriptions factual, and contact language open to exchanging ideas.
 - The CANDAR 2026 / WANC paper is accepted and selected for a Best Paper Award. Presentation is required; proceedings are forthcoming.
 - Gitlet source is not public. Keep its implementation notes available.

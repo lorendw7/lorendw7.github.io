@@ -208,7 +208,7 @@ summary::-webkit-details-marker{display:none}
 .terminal-cursor{display:inline-block;width:5px;height:10px;vertical-align:-1px;background:var(--accent);margin-left:7px;opacity:.7}
 .workbench-more{margin-top:22px}
 .workbench-more summary span{font:11px/1.8 var(--mono);color:var(--quiet)}
-.now-grid--secondary{grid-template-columns:repeat(3,1fr);gap:32px;margin-top:20px}
+.now-grid--secondary{grid-template-columns:repeat(2,1fr);gap:32px;margin-top:20px}
 .now-grid--secondary .now-card{border:0}
 .now-grid--secondary .now-card__top{flex-wrap:wrap;gap:8px}
 .now-grid--secondary h3{font-size:21px}
