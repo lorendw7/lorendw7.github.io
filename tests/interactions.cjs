@@ -28,8 +28,8 @@ const expected = ['PatientFlow Cloud', 'Life Preference', 'Gitlet', 'Procmon', '
       }), true, `${width}px: the complete hero image must fit without clipping`);
       assert.deepEqual(await page.locator('.featured-grid h3').allTextContents(), expected);
       assert.equal(await page.locator('.project-card:visible').count(), 6);
-      assert.equal(await page.locator('#research .publication').count(), 1);
-      assert.equal((await page.locator('#research').innerText()).includes('Cross-Embodiment'), false);
+      assert.equal(await page.locator('#research .publication').count(), 2);
+      assert.match(await page.locator('#embodied-paper .badge').innerText(), /Under review/);
       await page.locator('[data-filter=creative]').click();
       assert.equal(new URL(page.url()).searchParams.get('filter'), 'creative');
       assert.equal(await page.locator('.project-card:visible').count(), 2);

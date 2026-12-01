@@ -75,6 +75,7 @@ The checks cover desktop and mobile layouts, filters, history, section links, ke
 - First Agent and Knowledge Graph Generator are small beginner AI projects; describe them at that scale.
 - Keep introductions brief, project descriptions factual, and contact language open to exchanging ideas.
 - The CANDAR 2026 / WANC paper received the WANC Best Paper Award after it was presented at the symposium; proceedings are forthcoming.
+- The embodied-learning paper (co-first author) was resubmitted to a conference in October 2026 and is under review; present it as under review, not accepted, and do not link its private repositories. The earlier CoRL workshop version was rejected and stays off the site.
 - Gitlet source is not public. Keep its implementation notes available.
 - Contact is through GitHub. CVs are available on request; private contact details and resume files are not published.
 
