@@ -72,7 +72,7 @@ The checks cover desktop and mobile layouts, filters, history, section links, ke
 - As of November 28, 2026, Cadence supports in-memory task input, validation, completion, deletion, undo, and title copying. Local saving and the full planner remain planned; an Android self-use edition comes first, developed on Windows.
 - As of November 30, 2026, Pylox is in the design stage: its language draft, architecture, lesson plan, and project website exist, but no lexer, parser, interpreter, or tests exist yet. Describe it as a design, not a runnable language.
 - As of November 30, 2026, Tinyjson has token kinds, token data, and token tests only; MiniKV has a CMake scaffold and roadmap with no storage code; BalloonBarrage has a published v0.1.0-demo.17 pre-release (Windows; the macOS build is untested on a real Mac).
-- First Agent and Knowledge Graph Generator are small beginner AI projects; describe them at that scale.
+- First Agent and Knowledge Graph Generator are small beginner AI projects; describe them at that scale. LingoGraph Agent (added 2026-12-03) follows a JetBrains course and is in progress: it has a LangGraph tool-calling loop on a local Ollama model, word and translation tools, and optional Anki tools over MCP.
 - Keep introductions brief, project descriptions factual, and contact language open to exchanging ideas.
 - The CANDAR 2026 / WANC paper received the WANC Best Paper Award after it was presented at the symposium; proceedings are forthcoming.
 - The embodied-learning paper (co-first author) was resubmitted to a conference in October 2026 and is under review; present it as under review, not accepted, and do not link its private repositories. The earlier CoRL workshop version was rejected and stays off the site.
