@@ -99,7 +99,7 @@
 </section>
 
 <section class="case-study" id="lingograph-agent" aria-labelledby="lingograph-title">
-<div class="case-heading"><span class="eyebrow">07 / AI AGENT · IN PROGRESS</span><h2 id="lingograph-title">LingoGraph Agent</h2><p>A language-learning agent I started from a course, then measured, fixed, and turned into a small service.</p></div>
+<div class="case-heading"><span class="eyebrow">07 / AI AGENT</span><h2 id="lingograph-title">LingoGraph Agent</h2><p>A language-learning agent I started from a course, then measured, fixed, and turned into a small service.</p></div>
 <div class="case-facts">
 <article><span class="small-label">FROM THE COURSE</span><p>The LangGraph loop, the word and translation tools, and the word-list notebook come from Jodie Burchell's JetBrains course. A model decides which tool to call next; words come from lists graded by word frequency.</p></article>
 <article><span class="small-label">WHAT I ADDED</span><p>An evaluation of 20 requests × 3 runs, then fixes for what it found: tool errors go back to the model, a 12-step limit, temperature 0, and a word-list filter. Fully correct runs rose from 50/60 to 60/60. I also added a switch between local Ollama and Gemini, a FastAPI service with a small React page, a Docker image, 75 unit tests on GitHub Actions, and a private Cloud Run deployment.</p></article>
