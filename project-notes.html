@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project notes — Shandong He</title>
-<meta name="description" content="How six of Shandong He's software projects work: design decisions, implementation details, and what still needs work.">
+<meta name="description" content="How seven of Shandong He's software projects work: design decisions, implementation details, and what still needs work.">
 <meta name="theme-color" content="#0b1620">
 <link rel="icon" href="assets/favicon.svg?v=monochrome-20261009" type="image/svg+xml">
-<script src="navigation.js?v=20261108-interactive" defer></script>
+<script src="navigation.js?v=20261205-lingograph" defer></script>
 <script src="effects.js?v=20261108-water" defer></script>
 <script src="project-notes.js?v=20261108-glow" defer></script>
 <link rel="stylesheet" href="shanhai.css?v=20261201-research">
@@ -21,7 +21,7 @@
 </header>
 <main id="main" class="case-main">
 <section class="case-hero">
-<p class="eyebrow">BEHIND THE PROJECTS / 01—06</p>
+<p class="eyebrow">BEHIND THE PROJECTS / 01—07</p>
 <h1>Project notes.</h1>
 <p>A closer look at how these projects work, the decisions behind them, and the parts I'd like to improve. I've included links to the code wherever it's public.</p>
 </section>
@@ -34,6 +34,7 @@
 <li><a href="#procmon">04 Procmon</a></li>
 <li><a href="#agent-skills">05 Agent Skills Manager</a></li>
 <li><a href="#inkline">06 Inkline</a></li>
+<li><a href="#lingograph-agent">07 LingoGraph Agent</a></li>
 </ul>
 </nav>
 
@@ -95,6 +96,16 @@
 <article><span class="small-label">TRY IT &amp; READ MORE</span><p>The live app lets you try the full flow, from opening a PDF to downloading the signed file. The architecture notes explain how it works. Rotated and encrypted PDFs are not supported.</p></article>
 </div>
 <div class="case-links"><a href="https://lorendw7.github.io/inkline/" target="_blank" rel="noopener noreferrer">Live app ↗</a><a href="https://github.com/lorendw7/inkline" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://github.com/lorendw7/inkline/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture notes ↗</a></div>
+</section>
+
+<section class="case-study" id="lingograph-agent" aria-labelledby="lingograph-title">
+<div class="case-heading"><span class="eyebrow">07 / AI AGENT · IN PROGRESS</span><h2 id="lingograph-title">LingoGraph Agent</h2><p>A language-learning agent I started from a course, then measured, fixed, and turned into a small service.</p></div>
+<div class="case-facts">
+<article><span class="small-label">FROM THE COURSE</span><p>The LangGraph loop, the word and translation tools, and the word-list notebook come from Jodie Burchell's JetBrains course. A model decides which tool to call next; words come from lists graded by word frequency.</p></article>
+<article><span class="small-label">WHAT I ADDED</span><p>An evaluation of 20 requests × 3 runs, then fixes for what it found: tool errors go back to the model, a 12-step limit, temperature 0, and a word-list filter. Fully correct runs rose from 50/60 to 60/60. I also added a switch between local Ollama and Gemini, a FastAPI service with a small React page, a Docker image, 75 unit tests on GitHub Actions, and a private Cloud Run deployment.</p></article>
+<article><span class="small-label">MEASURED LIMITS</span><p>Local <code>qwen3:8b</code> and Gemini were equally accurate (60/60 each); the local model was about twice as fast. About 6% of beginner words are still unusable, difficulty comes only from frequency, one reviewer judged small samples, and the Anki tools over MCP are not tested yet.</p></article>
+</div>
+<div class="case-links"><a href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/LingoGraph-Agent/blob/main/eval/RESULTS.md" target="_blank" rel="noopener noreferrer">Evaluation results ↗</a><a href="https://github.com/lorendw7/LingoGraph-Agent/blob/main/docs/DEPLOY.md" target="_blank" rel="noopener noreferrer">Service &amp; deployment ↗</a></div>
 </section>
 <p class="case-return"><a class="button primary" href="index.html#projects" id="return-bottom"><span>Back to portfolio</span> ↗</a></p>
 </main>

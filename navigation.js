@@ -2,7 +2,7 @@
   'use strict';
   document.documentElement.dataset.design = 'ink';
   const filters = new Set(['systems', 'apps', 'ai', 'creative', 'live']);
-  const projects = new Set(['patientflow', 'life-preference', 'gitlet', 'procmon', 'agent-skills', 'inkline']);
+  const projects = new Set(['patientflow', 'life-preference', 'gitlet', 'procmon', 'agent-skills', 'inkline', 'lingograph-agent']);
   const notes = Boolean(document.querySelector('.case-main'));
   const homeURL = new URL('index.html', location.href);
   const notesURL = new URL('project-notes.html', location.href);
