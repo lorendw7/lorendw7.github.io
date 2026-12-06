@@ -17,12 +17,12 @@
 <meta name="twitter:description" content="Language model research, software systems, and notes along the way. A personal portfolio by Shandong He at Kyushu University.">
 <meta name="twitter:image" content="https://lorendw7.github.io/assets/hero-seaside.jpg">
 <link rel="icon" href="assets/favicon.svg?v=monochrome-20261009" type="image/svg+xml">
-<link rel="stylesheet" href="shanhai.css?v=20261201-research">
+<link rel="stylesheet" href="shanhai.css?v=20261206-buttons">
 <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <script src="navigation.js?v=20261205-lingograph" defer></script>
 <script src="effects.js?v=20261108-water" defer></script>
 <script src="main.js?v=20261108-interactive" defer></script>
-<script src="welcome.js?v=20261108-interactive" defer></script>
+<script src="welcome.js?v=20261206-portrait" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -53,7 +53,7 @@
 <p class="hero-intro">I study language model reliability and build software, from research tools to backend services and web applications.</p>
 <div class="hero-links">
 <a class="button primary" href="#research"><span>Read my research</span><span aria-hidden="true">↓</span></a>
-<a class="button secondary" href="#projects"><span>Explore my work</span><span aria-hidden="true">↗</span></a>
+<a class="button secondary" href="#projects"><span>Explore my work</span><span aria-hidden="true">↓</span></a>
 </div>
 </div>
 <figure class="hero-image">
@@ -65,7 +65,7 @@
 </figure>
 <div class="hero-note">
 <span class="small-label">ON MY DESK</span>
-<div class="hero-current"><a href="#context-bridge">LLM context continuity <span aria-hidden="true">↗</span></a><a href="#cadence">Cadence <span aria-hidden="true">↗</span></a><a href="#learning-log">Learning notes <span aria-hidden="true">↓</span></a></div>
+<div class="hero-current"><a href="#context-bridge">LLM context continuity <span aria-hidden="true">↓</span></a><a href="#cadence">Cadence <span aria-hidden="true">↓</span></a><a href="#learning-log">Learning notes <span aria-hidden="true">↓</span></a></div>
 </div>
 </section>
 <section class="section" id="research" aria-labelledby="research-title">
@@ -163,7 +163,7 @@
 <article class="project-card systems-card project-spotlight" data-category="systems" id="patientflow">
 <div class="project-top"><span>01 / BACKEND &amp; MICROSERVICES</span><span class="source-badge">Public source</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">PatientFlow Cloud</a></h3>
-<p>A healthcare backend that connects patient records, billing, and analytics through an authenticated gateway, gRPC calls, and Kafka events.</p>
+<p>A healthcare backend built by following a video tutorial, to learn how an authenticated gateway, gRPC calls, and Kafka events connect patient, billing, and analytics services.</p>
 <div class="tags"><span>Java</span><span>Spring Boot</span><span>gRPC / Kafka</span></div>
 <figure class="project-mark project-visual visual--services" role="img" aria-label="PatientFlow service architecture: an authenticated API gateway, patient and billing services communicating through gRPC, and Kafka events consumed by analytics.">
 <div class="visual-caption"><span>SERVICE ARCHITECTURE</span><span>01</span></div>
@@ -172,7 +172,7 @@
 <div class="visual-connector"></div>
 <div class="service-pair"><div class="visual-node">Patient</div><span class="service-protocol">gRPC ↔</span><div class="visual-node">Billing</div></div>
 <div class="visual-connector"><span>Kafka events</span></div>
-<div class="visual-node service-analytics"><span>Analytics</span><small>Event processing</small></div>
+<div class="visual-node service-analytics"><span>Analytics</span><small>Event logging</small></div>
 </div>
 <figcaption>Request routing <span>→</span> Service boundaries <span>→</span> Events</figcaption>
 </figure>
@@ -300,8 +300,8 @@
 <div class="now-card__top"><span>01 / RA RESEARCH</span><span class="status-pill">EARLY PROTOTYPE</span></div>
 <h3><a href="https://lorendw7.github.io/kyudai-llm-context-bridge/" target="_blank" rel="noopener noreferrer">Kyudai LLM Context Bridge</a></h3>
 <p>I'm exploring how to carry useful context from one language model to another, with plans for source-linked memory and separate user and laboratory scopes.</p>
-<div class="now-card__facts"><span><b>Built</b> Go API with Bearer authentication, owner-scoped sessions, a model allowlist, and a turn state machine with replay checks</span><span><b>Next</b> Concurrent turn admission and switching A → B → A with test models</span></div>
-<details class="scope-details"><summary>Architecture &amp; current limits</summary><p>November 27, 2026: sessions are in memory; responses contain metadata. Model switching, memory, persistence, and a command-line client remain planned. The plan verifies the work through the CLI and API first and adds a research UI afterwards. The design uses Go, Ollama, and Python/Mem0. Website examples are synthetic; quality and token savings are unmeasured. Not an official university service.</p></details>
+<div class="now-card__facts"><span><b>Built</b> Go API with Bearer authentication, owner-scoped sessions, a model allowlist, a turn state machine with replay checks, atomic admission of concurrent turns, and a bounded executor that switches A → B → A with test models</span><span><b>Next</b> Generation deadlines, cancellation, and late answers</span></div>
+<details class="scope-details"><summary>Architecture &amp; current limits</summary><p>December 2, 2026: sessions are in memory; responses contain metadata. Switching A → B → A runs only in memory with test models. Turns over HTTP, real model adapters, memory, persistence, and a command-line client remain planned. The plan verifies the work through the CLI and API first and adds a research UI afterwards. The design uses Go, Ollama, and Python/Mem0. Website examples are synthetic; quality and token savings are unmeasured. Not an official university service.</p></details>
 <div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/kyudai-llm-context-bridge/" target="_blank" rel="noopener noreferrer">Project website ↗</a><a class="project-demo secondary" href="https://github.com/lorendw7/kyudai-llm-context-bridge" target="_blank" rel="noopener noreferrer">Source &amp; plan ↗</a></div>
 </article>
 <article class="now-card now-card--platform" id="cadence">
@@ -323,7 +323,7 @@
 <p class="learning-log__eyebrow"><span aria-hidden="true">//</span> LEARNING LOG</p>
 <h3 id="learning-title">Cybersecurity<br><span class="learning-platform">pwn.college</span></h3>
 <p>I'm working through pwn.college to get more comfortable with Linux and understand what happens beneath the code I write.</p>
-<div class="learning-log__actions"><a class="project-demo" href="https://pwn.college/dojos" target="_blank" rel="noopener noreferrer">Explore the curriculum <span aria-hidden="true">↗</span></a><a class="learning-log__link" href="#procmon">My systems work <span aria-hidden="true">↓</span></a></div>
+<div class="learning-log__actions"><a class="project-demo" href="https://pwn.college/dojos" target="_blank" rel="noopener noreferrer">Explore the curriculum <span aria-hidden="true">↗</span></a><a class="learning-log__link" href="#procmon">My systems work <span aria-hidden="true">↑</span></a></div>
 </div>
 <div class="learning-map" aria-labelledby="learning-map-title">
 <h4 id="learning-map-title">Foundations · course roadmap</h4>
@@ -379,7 +379,7 @@
 <p class="eyebrow"><span class="chapter-seal" aria-hidden="true">IV</span>04 / ABOUT</p>
 <h2 id="about-title">A little background.</h2>
 <p>I'm pursuing an M.S. in Information Science and Electrical Engineering at Kyushu University. I work on language models, software systems, and reproducible experiments.</p>
-<img class="portrait" src="assets/portrait.png" alt="Illustrated portrait of Shandong He" width="96" height="96" loading="lazy">
+<img class="portrait" src="assets/portrait-240.webp" alt="Illustrated portrait of Shandong He" width="96" height="96" loading="lazy">
 </div>
 <ol class="experience-list" aria-label="Work and education timeline">
 <li>
@@ -435,7 +435,7 @@
 <section class="skills-section" aria-label="Technical skills">
 <div>
 <span class=small-label>LANGUAGES</span>
-<ul class="skill-list"><li>Python</li><li>Go</li><li><a href="#patientflow">Java<span aria-hidden="true"> ↗</span></a></li><li>C/C++</li><li>JavaScript</li><li>TypeScript</li></ul>
+<ul class="skill-list"><li>Python</li><li>Go</li><li><a href="#patientflow">Java<span aria-hidden="true"> ↑</span></a></li><li>C/C++</li><li>JavaScript</li><li>TypeScript</li></ul>
 </div>
 <div>
 <span class=small-label>MODELS &amp; EXPERIMENTS</span>
@@ -443,7 +443,7 @@
 </div>
 <div>
 <span class=small-label>APPLICATIONS &amp; SYSTEMS</span>
-<ul class="skill-list"><li><a href="#patientflow">Spring Boot<span aria-hidden="true"> ↗</span></a></li><li><a href="#inkline">React<span aria-hidden="true"> ↗</span></a></li><li>Vue</li><li><a href="#life-preference">Redis<span aria-hidden="true"> ↗</span></a></li><li>Docker</li><li><a href="#procmon">Linux<span aria-hidden="true"> ↗</span></a></li></ul>
+<ul class="skill-list"><li><a href="#patientflow">Spring Boot<span aria-hidden="true"> ↑</span></a></li><li><a href="#inkline">React<span aria-hidden="true"> ↑</span></a></li><li>Vue</li><li><a href="#life-preference">Redis<span aria-hidden="true"> ↑</span></a></li><li>Docker</li><li><a href="#procmon">Linux<span aria-hidden="true"> ↑</span></a></li></ul>
 </div>
 </section>
 <section class="contact-section" id="contact">

@@ -23,7 +23,7 @@
     </picture>
     <div class="welcome-card">
       <button class="welcome-portrait" type="button" aria-label="Enter Shandong He's website" autofocus>
-        <img src="assets/portrait.png" width="96" height="96" alt="" decoding="async">
+        <img src="assets/portrait-240.webp" width="96" height="96" alt="" decoding="async">
       </button>
       <h2 class="welcome-title" id="welcome-title">Shandong He</h2>
       <p class="welcome-description" id="welcome-description">Research, software, and things I’m learning.</p>

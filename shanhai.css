@@ -80,7 +80,7 @@ main,footer{width:min(var(--max),calc(100% - var(--gutter)*2));margin-inline:aut
 .hero-intro{margin-top:12px;font-size:15px;line-height:1.85;color:var(--muted);max-width:365px}
 .hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:25px}
 .button{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:46px;padding:12px 19px;font-size:12px;line-height:1.5;border:1px solid var(--accent);border-radius:var(--radius-control);transition:color 180ms,border-color 180ms,background 180ms}
-.button.secondary{padding-inline:0;border-color:transparent;border-bottom-color:var(--line-strong);border-radius:0;color:var(--accent)}
+.button.secondary{padding-inline:0;border-color:transparent;border-bottom-color:var(--line-strong);border-radius:0;background:transparent;color:var(--accent)}
 .hero-image{position:relative;margin:0;padding:20px;background:linear-gradient(145deg,#142e3c,#0e202d);border:1px solid #304a58;align-self:center}
 .hero-image::before{content:"";position:absolute;inset:12px;pointer-events:none;border:1px solid #4e6e7c55}
 .hero-image-link{display:block;position:relative;isolation:isolate}
@@ -308,7 +308,7 @@ code{font: .9em/1.8 var(--mono);overflow-wrap:anywhere;color:var(--accent)}
   .site-header nav a:hover{color:var(--accent)}
   .site-header nav a:hover::after{transform:scaleX(1)}
   .button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
-  .button.secondary:hover,.project-demo:hover,.case-links a:hover{color:var(--accent-hover);border-color:var(--accent-hover)}
+  .button.secondary:hover,.project-demo:hover,.case-links a:hover{color:var(--accent-hover);border-bottom-color:var(--accent-hover)}
   .text-link:hover,.hero-current a:hover,.project-shortcuts a:hover,.project-link:hover,.now-card h3 a:hover,footer a:hover{color:var(--seal)}
   .filters button:hover{background:var(--raised);color:var(--accent)}
   .filters button[aria-pressed=true]:hover{background:var(--accent-hover);color:var(--on-accent)}
@@ -550,6 +550,11 @@ code{font: .9em/1.8 var(--mono);overflow-wrap:anywhere;color:var(--accent)}
   @media (hover: hover) and (pointer: fine) {
     :is(.button, .project-demo):hover > [aria-hidden='true'] {
       transform: translate(2px, -1px);
+    }
+
+    /* Links within the page point down, so their arrows move down. */
+    :is(.button, .project-demo)[href^='#']:hover > [aria-hidden='true'] {
+      transform: translateY(2px);
     }
   }
 }

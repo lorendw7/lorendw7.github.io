@@ -19,7 +19,7 @@ The current pages use a custom layout in `shanhai.css`, with warm paper backgrou
 - `assets/hero-seaside.jpg` and `assets/hero-seaside-portrait.jpg` are AI-generated study illustrations made on November 6, 2026 from the user's composition instructions and J.Y. nameplate reference. They are not photographs of the author's home or workplace. The opening selects the landscape or portrait composition to suit the screen. The homepage uses the full landscape image without cropping out the nameplate.
 - The book cover in that image uses the [CS:APP authors' official cover image](https://csapp.cs.cmu.edu/3e/images/csapp3e-cover.jpg) as a reference. The cover artwork is not original portfolio artwork. See the [book website](https://csapp.cs.cmu.edu/).
 - `assets/ink-nocturne-landscape.jpg` is an AI-generated mountain and water scene made on November 7, 2026. It does not reproduce a named painting or contain film imagery. See the [generation notes](docs/asset-notes.md).
-- `assets/portrait.png` is the existing illustrated portrait used in the About section.
+- `assets/portrait.png` is the existing illustrated portrait. `assets/portrait-240.webp` is a smaller copy of it, made on December 6, 2026, and used in the About section and the opening.
 - `assets/paper-grain.svg` is a procedural SVG texture. Decorative chapter numbers and marks are created in HTML and CSS, and are hidden from assistive technology.
 
 ## Project screenshots

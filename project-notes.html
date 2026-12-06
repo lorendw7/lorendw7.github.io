@@ -10,7 +10,7 @@
 <script src="navigation.js?v=20261205-lingograph" defer></script>
 <script src="effects.js?v=20261108-water" defer></script>
 <script src="project-notes.js?v=20261108-glow" defer></script>
-<link rel="stylesheet" href="shanhai.css?v=20261201-research">
+<link rel="stylesheet" href="shanhai.css?v=20261206-buttons">
 <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
@@ -39,11 +39,11 @@
 </nav>
 
 <section class="case-study" id="patientflow" aria-labelledby="patient-title">
-<div class="case-heading"><span class="eyebrow">01 / BACKEND SYSTEM</span><h2 id="patient-title">PatientFlow Cloud</h2><p>A Spring Boot microservices project spanning patient records, billing, analytics, and authentication.</p></div>
+<div class="case-heading"><span class="eyebrow">01 / BACKEND SYSTEM</span><h2 id="patient-title">PatientFlow Cloud</h2><p>A Spring Boot microservices learning project, built by following a video tutorial, spanning patient records, billing, analytics, and authentication.</p></div>
 <div class="case-facts">
-<article><span class="small-label">IMPLEMENTATION</span><p>An API gateway routes requests and validates JWTs; patient and billing services use gRPC, while analytics consumes Kafka events.</p></article>
-<article><span class="small-label">DESIGN CHOICES</span><p>Each service has its own module. gRPC handles direct calls between services, while Kafka carries events to analytics. Docker and AWS configuration live alongside the application code.</p></article>
-<article><span class="small-label">IN THE REPOSITORY</span><p>The service modules, integration tests, and infrastructure configuration are linked below. Together, they show how the pieces of this backend fit together.</p></article>
+<article><span class="small-label">IMPLEMENTATION</span><p>An API gateway routes requests and asks the auth service to validate each JWT. Creating a patient calls the billing service over gRPC and publishes a Kafka event that analytics consumes.</p></article>
+<article><span class="small-label">DESIGN CHOICES</span><p>gRPC is used where the caller needs an answer right away, and Kafka where the reader can process the event later. Each service has a Dockerfile, and an AWS CDK stack describes the infrastructure.</p></article>
+<article><span class="small-label">LIMITS</span><p>The design and code follow the tutorial. Billing is a stub, and analytics only logs events. The token's role is unused, so there is no authorization, and creating a patient is not atomic. The stack has run only on LocalStack, a local AWS emulator.</p></article>
 </div>
 <div class="case-links"><a href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/PatientFlow-Cloud/tree/main/integration-tests" target="_blank" rel="noopener noreferrer">Integration tests ↗</a><a href="https://github.com/lorendw7/PatientFlow-Cloud/tree/main/infrastructure" target="_blank" rel="noopener noreferrer">Infrastructure config ↗</a></div>
 </section>
