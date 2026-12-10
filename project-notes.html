@@ -68,11 +68,11 @@
 </section>
 
 <section class="case-study" id="procmon" aria-labelledby="procmon-title">
-<div class="case-heading"><span class="eyebrow">04 / LINUX SYSTEMS</span><h2 id="procmon-title">Procmon</h2><p>A compact process monitor in C that turns Linux procfs counters into a live, sortable terminal view.</p></div>
+<div class="case-heading"><span class="eyebrow">04 / LINUX SYSTEMS</span><h2 id="procmon-title">Procmon</h2><p>A completed fill-in exercise: a compact process monitor in C that turns Linux procfs counters into a live, sortable terminal view.</p></div>
 <div class="case-facts">
 <article><span class="small-label">PROCESS DATA</span><p>The program scans numeric directories in <code>/proc</code>, combines process state and CPU counters from <code>/proc/&lt;pid&gt;/stat</code> with resident memory and ownership from <code>/proc/&lt;pid&gt;/status</code>, and resolves user names locally.</p></article>
 <article><span class="small-label">SAMPLING &amp; DISPLAY</span><p>Two snapshots turn cumulative jiffies into per-process CPU percentages. Results can be sorted by CPU or resident memory and rendered as a continuously refreshed view or a single command-line snapshot.</p></article>
-<article><span class="small-label">SCOPE</span><p>This is a learning project for Linux and WSL, built with C, POSIX facilities, and a small Makefile. It covers the basics of process monitoring; tools such as <code>top</code> and <code>htop</code> offer a much wider set of features.</p></article>
+<article><span class="small-label">SCOPE</span><p>This is a completed fill-in exercise for Linux and WSL. An AI assistant prepared the skeleton (data structure, option parsing, main loop, printing) and the exercise guide. I wrote the six blank parts: reading and parsing procfs, and the CPU formula. It uses C, POSIX facilities, and a small Makefile, and covers the basics of process monitoring; tools such as <code>top</code> and <code>htop</code> offer a much wider set of features.</p></article>
 </div>
 <div class="case-links"><a href="https://github.com/lorendw7/Procmon" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/Procmon/blob/main/src/procmon.c" target="_blank" rel="noopener noreferrer">Implementation ↗</a><a href="https://github.com/lorendw7/Procmon/blob/main/Makefile" target="_blank" rel="noopener noreferrer">Build rules ↗</a></div>
 </section>
