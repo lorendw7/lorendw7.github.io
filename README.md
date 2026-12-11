@@ -82,7 +82,7 @@ The site follows the same facts as the resume. Check every claim before publishi
 - BalloonBarrage has a published Windows demo pre-release (v0.1.0-demo.17); the macOS build is untested on a real Mac.
 - GADE UNION: never name its projects, clients, or colleagues. The robot-learning paper from that work is mentioned only as "co-first author, under review", without its title.
 - The CANDAR 2026 / WANC paper received the WANC Best Paper Award after it was presented; proceedings are forthcoming.
-- QREC selected Cadence for Idea Challenge 2nd in December 2026. Present it as a program selection that supports a planned user study, not as a prize, a university app, or a release, and publish no program details beyond that. Wherever the selection appears, keep both required lines: "This project is supported by the Kyushu University Fund." and "Endorsed by the Robert T. Huang Entrepreneurship Center of Kyushu University (QREC)".
+- QREC selected Cadence in the 2nd round of its Idea Challenge in December 2026. "2nd" means the second round, not second prize, so never word it as a prize or a ranking. Present it as a program selection that supports a planned user study, not as a prize, a university app, or a release, and publish no program details beyond that. Wherever the selection appears, keep both required lines: "This project is supported by the Kyushu University Fund." and "Endorsed by the Robert T. Huang Entrepreneurship Center of Kyushu University (QREC)".
 - Languages: Chinese (native), English (TOEFL iBT 83), Japanese (elementary, N5–N4 level).
 - Contact is through GitHub. CVs are available on request; private contact details and resume files are not published.
 
