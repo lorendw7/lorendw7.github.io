@@ -37,10 +37,10 @@ const expected = ['PatientFlow Cloud', 'Life Preference', 'Gitlet', 'Procmon', '
       await page.locator('#more-projects summary').click();
       await page.locator('[data-filter=creative]').click();
       assert.equal(await page.locator('#more-projects').evaluate(el => el.open), false, 'Selecting the current filter must preserve collapse state');
-      assert.equal(await page.locator('#project-count').innerText(), 'Showing 0 of 14 projects');
+      assert.equal(await page.locator('#project-count').innerText(), 'Showing 0 of 13 projects');
       await page.locator('[data-filter=systems]').click();
-      assert.equal(await page.locator('.project-card:visible').count(), 5);
-      assert.match(await page.locator('#more-projects summary').innerText(), /\(1\)/);
+      assert.equal(await page.locator('.project-card:visible').count(), 4);
+      assert.match(await page.locator('#more-projects summary').innerText(), /\(0\)/);
       await page.goBack();
       await page.waitForFunction(() => document.querySelector('[data-filter=creative]').getAttribute('aria-pressed') === 'true');
       assert.equal(await page.locator('#more-projects').evaluate(el => el.open), false);

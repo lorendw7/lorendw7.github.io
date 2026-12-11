@@ -154,7 +154,7 @@
 <button type="button" data-filter="ai" aria-pressed="false">AI Applications</button>
 <button type="button" data-filter="creative" aria-pressed="false">Creative</button>
 </div>
-<p id="project-count" aria-live="polite">Showing 6 of 14 projects</p>
+<p id="project-count" aria-live="polite">Showing 6 of 13 projects</p>
 <div id="project-empty" class="project-empty" hidden>
 <p>No projects found. Try a different keyword or browse all projects.</p>
 <button type="button" id="reset-project-search" class="button secondary">Show all projects</button>
@@ -220,47 +220,41 @@
 </article>
 </div>
 <details class="more-projects" id="more-projects">
-<summary><span>More projects (8)</span><span aria-hidden="true">＋</span></summary>
+<summary><span>More projects (7)</span><span aria-hidden="true">＋</span></summary>
 <div class="project-grid archive-grid">
-<article class="project-card systems-card" data-category="systems">
-<div class="project-top"><span>07 / STORAGE ENGINE STUDY</span><span>↗</span></div>
-<h3><a class="project-link" href="https://github.com/lorendw7/MiniKV" target="_blank" rel="noopener noreferrer">MiniKV</a></h3>
-<p>A planned LSM-tree key-value store in C++20. So far it has a CMake scaffold and a roadmap; the WAL, memtable, SSTables, and compaction are not written yet.</p>
-<div class="tags"><span>C++20</span><span>CMake</span><span>Storage systems</span></div>
-</article>
 <article class="project-card ai-card" data-category="ai">
-<div class="project-top"><span>08 / LANGUAGE MODEL</span><span>↗</span></div>
+<div class="project-top"><span>07 / LANGUAGE MODEL</span><span>↗</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/LLM-Forge" target="_blank" rel="noopener noreferrer">LLM Forge</a></h3>
 <p>A study of Transformers, data pipelines, pretraining, and fine-tuning, following Build a Large Language Model (From Scratch).</p>
 <div class="tags"><span>Python</span><span>PyTorch</span><span>Transformer</span></div>
 </article>
 <article class="project-card ai-card" data-category="ai">
-<div class="project-top"><span>09 / AI APPLICATION</span><span>↗</span></div>
+<div class="project-top"><span>08 / AI APPLICATION</span><span>↗</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/Goat-Notes" target="_blank" rel="noopener noreferrer">Goat Notes</a></h3>
 <p>Save notes to your account, then ask questions about them with DeepSeek. Answers draw on the notes you've written.</p>
 <div class="tags"><span>Next.js</span><span>Supabase</span><span>DeepSeek</span></div>
 </article>
 <article class="project-card ai-card" data-category="ai" id="knowledge-graph-generator">
-<div class="project-top"><span>10 / KNOWLEDGE GRAPHS</span><span>↗</span></div>
+<div class="project-top"><span>09 / KNOWLEDGE GRAPHS</span><span>↗</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/Knowledge-Graph-Generator" target="_blank" rel="noopener noreferrer">Knowledge Graph Generator</a></h3>
 <p>Turns text into an interactive knowledge graph with GPT-4o and LangChain's graph transformer, with optional node-type limits and a Streamlit page.</p>
 <div class="tags"><span>Python</span><span>LangChain</span><span>Streamlit</span></div>
 </article>
 <article class="project-card ai-card" data-category="ai" id="first-agent">
-<div class="project-top"><span>11 / RETRIEVAL</span><span>↗</span></div>
+<div class="project-top"><span>10 / RETRIEVAL</span><span>↗</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/First_Agent" target="_blank" rel="noopener noreferrer">First Agent</a></h3>
 <p>My first local RAG program: restaurant reviews are embedded with Ollama and stored in Chroma, and the five closest reviews go to Gemma 3 to answer a question.</p>
 <div class="tags"><span>LangChain</span><span>Ollama</span><span>Chroma</span></div>
 </article>
 <article class="project-card ai-card" data-category="ai" id="lingograph-agent">
-<div class="project-top"><span>12 / AI AGENT</span><span>↗</span></div>
+<div class="project-top"><span>11 / AI AGENT</span><span>↗</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">LingoGraph Agent</a></h3>
 <p>A language-learning agent from a course, then measured and extended. I chose what to measure and fix; an AI coding assistant wrote the code. After fixes, all 60 evaluation runs were fully correct (50/60 before). It switches between local Ollama and Gemini and runs as a FastAPI service with a React page, in Docker, with tests on GitHub Actions.</p>
 <div class="tags"><span>LangGraph</span><span>FastAPI</span><span>Evaluation</span></div>
 <div class="project-actions"><a class="project-demo" href="project-notes.html#lingograph-agent"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
 </article>
 <article class="project-card creative-card" data-category="creative" data-live id="starry-eyes">
-<div class="project-top"><span>13 / CREATIVE CODING</span><span class="live-badge">Live website</span></div>
+<div class="project-top"><span>12 / CREATIVE CODING</span><span class="live-badge">Live website</span></div>
 <h3><a class="project-link" href="https://starry-eyes.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Starry-Eyes live website (opens in a new tab)">Starry-Eyes</a></h3>
 <p>Interactive 3D artwork with an audio-reactive starfield and cinematic camera movement. Recipient access is required.</p>
 <div class="tags"><span>Three.js</span><span>WebGL</span><span>Web Audio</span></div>
@@ -272,7 +266,7 @@
 <div class="project-actions"><a class="project-demo live-cta" href="https://starry-eyes.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Explore Starry-Eyes (opens in a new tab)"><span>Open live website</span><span class="link-arrow" aria-hidden="true">↗</span></a></div>
 </article>
 <article class="project-card creative-card" data-category="creative" data-live id="balloonshooter">
-<div class="project-top"><span>14 / GAME DEVELOPMENT</span><span>IN DEVELOPMENT</span></div>
+<div class="project-top"><span>13 / GAME DEVELOPMENT</span><span>IN DEVELOPMENT</span></div>
 <h3><a class="project-link" href="https://lorendw7.github.io/BalloonBarrage/en/" target="_blank" rel="noopener noreferrer" aria-label="BalloonBarrage project website (opens in a new tab)">BalloonShooter / BalloonBarrage</a></h3>
 <p>A Unity / C# music-and-paint shooter: pop balloons to the beat and paint the studio. A Windows demo build is published as a pre-release; an explorable music town is still being planned.</p>
 <div class="tags"><span>Unity</span><span>C#</span><span>Input System</span></div>
