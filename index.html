@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shandong He — AI Research &amp; Software Systems</title>
-<meta name="description" content="Shandong He at Kyushu University: language model reliability, context continuity, and software systems. Research, working projects, and experiments in progress.">
+<meta name="description" content="Shandong He at Kyushu University: language model and agent reliability, agent evaluation, context continuity, and software systems. Research, working projects, and experiments in progress.">
 <meta name="theme-color" content="#0b1620">
 <link rel="canonical" href="https://lorendw7.github.io/">
 <meta property="og:type" content="website">
@@ -50,7 +50,7 @@
 <h1 id="hero-title"><span>Shandong</span> <em>He.</em></h1>
 <p class="hero-signature" lang="zh-Hans"><img src="assets/he-shandong-shoujin.svg" alt="何单东" width="340" height="104"></p>
 <p class="hero-role">Master's student &amp; Research Assistant</p>
-<p class="hero-intro">I study language model reliability and build software, from research tools to backend services and web applications.</p>
+<p class="hero-intro">I study how reliable language models and agents are, and how to evaluate them. I also build software, from research tools to backend services and web applications.</p>
 <div class="hero-links">
 <a class="button primary" href="#research"><span>Read my research</span><span aria-hidden="true">↓</span></a>
 <a class="button secondary" href="#projects"><span>Explore my work</span><span aria-hidden="true">↓</span></a>
@@ -188,7 +188,7 @@
 <article class="project-card project-row systems-card" data-category="systems" id="gitlet">
 <div class="project-heading"><div class="project-top"><span>03 / VERSION CONTROL</span><span class="source-badge">Local study · 2025</span></div>
 <h3><a class="project-link" href="project-notes.html#gitlet">Gitlet</a></h3></div>
-<div class="project-summary"><p>A small version-control system built while studying CS61B: file snapshots, staging, commits, and branches. Merging still has known limits, and the source is not public.</p>
+<div class="project-summary"><p>A small version-control system built while studying CS61B: file snapshots, staging, commits, and branches. I wrote all the command logic myself, without AI. Merging still has known limits, and the source is not public.</p>
 <div class="tags"><span>Java</span><span>Data structures</span><span>File persistence</span></div></div>
 <div class="project-actions"><a class="project-demo" href="project-notes.html#gitlet"><span>Implementation notes ↗</span></a></div>
 </article>
@@ -332,10 +332,16 @@
 <div class="learning-log__footer"><span><span class="terminal-prompt" aria-hidden="true">$</span> read · experiment · understand<span class="terminal-cursor" aria-hidden="true"></span></span><span class="learning-log__footer-note">ONE QUESTION AT A TIME</span></div>
 </aside>
 <details class="workbench-more">
-<summary>Also in progress <span>Pylox</span></summary>
+<summary>Also in progress <span>Handloop · Pylox</span></summary>
 <div class="now-grid now-grid--secondary">
+<article class="now-card now-card--science" id="handloop">
+<div class="now-card__top"><span>03 / AI AGENTS</span><span class="status-pill">IN PROGRESS</span></div>
+<h3>Handloop</h3>
+<p>A bug-fixing coding agent whose loop I am writing by hand in Python, without an agent framework, measured against the same agent built with LangGraph. No Handloop results yet.</p>
+<div class="now-card__facts"><span><b>Built</b> 30 bug-fixing tasks with hidden tests, a scorer, and the LangGraph baseline (an AI coding assistant wrote these)</span><span><b>Next</b> The loop and the model call, by hand; then a finish check and an ablation of each loop feature</span></div>
+</article>
 <article class="now-card now-card--platform" id="pylox">
-<div class="now-card__top"><span>03 / PROGRAMMING LANGUAGES</span><span class="status-pill">DESIGN STAGE</span></div>
+<div class="now-card__top"><span>04 / PROGRAMMING LANGUAGES</span><span class="status-pill">DESIGN STAGE</span></div>
 <h3><a href="https://github.com/lorendw7/Pylox" target="_blank" rel="noopener noreferrer">Pylox</a></h3>
 <p>A small scripting language with a tree-walking interpreter in Python, inspired by Lox but with its own syntax. No code runs yet.</p>
 <div class="now-card__facts"><span><b>Built</b> Language draft, architecture, lesson plan, and project website</span><span><b>Next</b> Lexer, parser, interpreter, and REPL</span></div>
@@ -368,7 +374,7 @@
 <div class="experience-entry">
 <h3>Independent Consultant</h3>
 <p class="experience-place">GADE UNION · Remote from Japan</p>
-<p>Benchmark analysis, cross-embodiment evaluation, and research reproducibility materials.</p>
+<p>Quality checks and delivery of tasks for a scientific agent benchmark: packaging expert-written tasks with Docker environments and deterministic graders, then adding automated checks for leaked answers and for graders that pass wrong answers. Also benchmark analysis and cross-embodiment evaluation.</p>
 <p class="experience-note">GADE INNOVATIONS PTE. LTD., Singapore.</p>
 </div>
 </li>
@@ -427,7 +433,7 @@
 <div class="contact-details">
 <p>Interested in language models or useful software? I'd be glad to exchange ideas.</p>
 <dl class="phd-facts">
-<div><dt>Interests</dt><dd>Language models &amp; software systems</dd></div>
+<div><dt>Interests</dt><dd>Agent evaluation, language models &amp; software systems</dd></div>
 <div><dt>Expected M.S. completion</dt><dd>March 2028 · Kyushu University</dd></div>
 </dl>
 <div class="contact-actions">

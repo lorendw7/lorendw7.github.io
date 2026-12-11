@@ -62,7 +62,7 @@
 <div class="case-heading"><span class="eyebrow">03 / VERSION CONTROL</span><h2 id="gitlet-title">Gitlet</h2><p>A CS61B-based Java learning project exploring object persistence, commit graphs, and branch state through version control.</p></div>
 <div class="case-facts">
 <article><span class="small-label">SNAPSHOTS &amp; STORAGE</span><p>Blobs hold file contents; commits map file names to blob IDs and store parent references. Serialized objects are persisted under SHA-1 IDs, with separate addition and removal staging areas.</p></article>
-<article><span class="small-label">GRAPHS &amp; STATE</span><p>Branch references locate commits. Graph traversal collects common ancestors; snapshot comparisons identify changes and produce conflict markers. Push, fetch, and pull work with another local repository directory, not Git network protocols.</p></article>
+<article><span class="small-label">GRAPHS &amp; STATE</span><p>Branch references locate commits. Graph traversal collects common ancestors; snapshot comparisons identify changes and produce conflict markers. Push, fetch, and pull work with another local repository directory, not Git network protocols. The course gave the specification and an empty skeleton; I wrote all the command logic, about 2,000 lines, without AI.</p></article>
 <article><span class="small-label">CHECKS &amp; LIMITS</span><p>The local source was compiled in an isolated directory to check basic commit and branch flows. Branch-reference updates during merging and fast-forward behavior still need work. The source repository is not currently public.</p></article>
 </div>
 </section>
