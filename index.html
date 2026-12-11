@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shandong He — AI Research &amp; Software Systems</title>
-<meta name="description" content="Shandong He at Kyushu University: language model and agent reliability, agent evaluation, context continuity, and software systems. Research, working projects, and experiments in progress.">
+<title>Shandong He — Software Engineering &amp; LLM Evaluation</title>
+<meta name="description" content="Shandong He, master's student and research assistant at Kyushu University: how reliable LLM outputs are, and the software around them. Research, projects, and current work.">
 <meta name="theme-color" content="#0b1620">
 <link rel="canonical" href="https://lorendw7.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Shandong He — AI Research &amp; Software Systems">
-<meta property="og:description" content="Language model research, software systems, and notes along the way. A personal portfolio by Shandong He at Kyushu University.">
+<meta property="og:title" content="Shandong He — Software Engineering &amp; LLM Evaluation">
+<meta property="og:description" content="Research on how reliable LLM outputs are, software projects, and current work. A portfolio by Shandong He at Kyushu University.">
 <meta property="og:url" content="https://lorendw7.github.io/">
 <meta property="og:image" content="https://lorendw7.github.io/assets/hero-seaside.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shandong He — AI Research &amp; Software Systems">
-<meta name="twitter:description" content="Language model research, software systems, and notes along the way. A personal portfolio by Shandong He at Kyushu University.">
+<meta name="twitter:title" content="Shandong He — Software Engineering &amp; LLM Evaluation">
+<meta name="twitter:description" content="Research on how reliable LLM outputs are, software projects, and current work. A portfolio by Shandong He at Kyushu University.">
 <meta name="twitter:image" content="https://lorendw7.github.io/assets/hero-seaside.jpg">
 <link rel="icon" href="assets/favicon.svg?v=monochrome-20261009" type="image/svg+xml">
 <link rel="stylesheet" href="shanhai.css?v=20261206-buttons">
@@ -50,7 +50,7 @@
 <h1 id="hero-title"><span>Shandong</span> <em>He.</em></h1>
 <p class="hero-signature" lang="zh-Hans"><img src="assets/he-shandong-shoujin.svg" alt="何单东" width="340" height="104"></p>
 <p class="hero-role">Master's student &amp; Research Assistant</p>
-<p class="hero-intro">I study how reliable language models and agents are, and how to evaluate them. I also build software, from research tools to backend services and web applications.</p>
+<p class="hero-intro">I measure how reliable LLM outputs are, and I build the software around them. My first-author paper on LLM knowledge-graph extraction received the WANC Best Paper Award at CANDAR 2026.</p>
 <div class="hero-links">
 <a class="button primary" href="#research"><span>Read my research</span><span aria-hidden="true">↓</span></a>
 <a class="button secondary" href="#projects"><span>Explore my work</span><span aria-hidden="true">↓</span></a>
@@ -74,7 +74,7 @@
 <p class="eyebrow"><span class="chapter-seal" aria-hidden="true">I</span>01 / RESEARCH</p>
 <h2 id="research-title">Research.</h2>
 </div>
-<p>I study how reliably language models extract knowledge, and how to <a href="#context-bridge">keep useful context when switching between them</a>. I have also worked on how robots learn from another robot's demonstrations.</p>
+<p>I study how reliably language models extract knowledge, and how to <a href="#context-bridge">keep useful context when switching between them</a>.</p>
 </div>
 <article class="publication">
 <div class="publication-meta">
@@ -87,6 +87,7 @@
 <p class="authors">
 <strong>Shandong He</strong>, Kenji Ono</p>
 <p>This study looks at which relations language models extract reliably from scientific abstracts, comparing human judgments, model judgments, and self-consistency.</p>
+<p>Accuracy varied by relation, from 45% to 75% (65% overall). Two LLM judges agreed with each other 91% of the time, but they accepted about 90% of the triples where I accepted 65%.</p>
 <dl class="research-metrics" aria-label="Study scope">
 <div><dt>Scientific abstracts</dt><dd>200</dd></div>
 <div><dt>Human judgments</dt><dd>360</dd></div>
@@ -100,29 +101,13 @@
 </div>
 </div>
 </article>
-<article class="publication" id="embodied-paper">
-<div class="publication-meta">
-<span class="badge review">Under review</span>
-<span>Robot learning · Conference submission</span>
-<span class="pub-year">2026</span>
-</div>
-<div class="publication-body">
-<h3>Evaluating Geometric Demonstration Selection for Cross-Embodiment Pretraining</h3>
-<p class="authors">Co-first author · Embodied learning · Cross-robot transfer</p>
-<p>A controlled XArm6 → Panda study with state-based Diffusion Policy on two ManiSkill tasks and three training seeds. Path-matching and coverage rules for choosing source demonstrations change the selected data but give no consistent gain over random selection. Extra controls separate the effect of pretraining from added scenes and longer training.</p>
-<div class="publication-footer">
-<span>Submitted manuscript</span>
-<span>Decision pending</span>
-</div>
-</div>
-</article>
 </section>
 <section class="section" id="projects" aria-labelledby="projects-title">
 <div class="section-heading">
 <div>
 <p class="eyebrow"><span class="chapter-seal" aria-hidden="true">II</span>02 / SELECTED WORK</p>
 <h2 id="projects-title">Selected projects.</h2>
-<p class="section-intro">Useful tools, systems experiments, and projects I built while learning. Open a project to try it or read about the choices behind it.</p>
+<p class="section-intro">Each project says which parts I wrote myself and which came from a course, a tutorial, or an AI coding assistant. Open a project to try it or read how it works.</p>
 </div>
 <a class="text-link" href="https://github.com/lorendw7?tab=repositories" target="_blank" rel="noopener noreferrer">
 <span>All public repositories ↗</span>
@@ -131,12 +116,9 @@
 <details class="project-index">
 <summary>Jump to a project</summary>
 <ul class="project-shortcuts" aria-label="Featured projects">
-<li><a href="#patientflow">01 PatientFlow Cloud</a></li>
-<li><a href="#life-preference">02 Life Preference</a></li>
-<li><a href="#gitlet">03 Gitlet</a></li>
-<li><a href="#procmon">04 Procmon</a></li>
-<li><a href="#agent-skills">05 Agent Skills Manager</a></li>
-<li><a href="#inkline">06 Inkline</a></li>
+<li><a href="#inkline">01 Inkline</a></li>
+<li><a href="#gitlet">02 Gitlet</a></li>
+<li><a href="#lingograph-agent">03 LingoGraph Agent</a></li>
 </ul>
 </details>
 <div class="project-search" hidden>
@@ -148,68 +130,22 @@
 </div>
 <div class="filters" role="group" aria-label="Filter projects">
 <button type="button" data-filter="all" aria-pressed="true">All</button>
-<button type="button" data-filter="live" aria-pressed="false">Live websites (3)</button>
+<button type="button" data-filter="live" aria-pressed="false">Live websites (2)</button>
 <button type="button" data-filter="systems" aria-pressed="false">Backend &amp; Systems</button>
 <button type="button" data-filter="apps" aria-pressed="false">Applications</button>
 <button type="button" data-filter="ai" aria-pressed="false">AI Applications</button>
 <button type="button" data-filter="creative" aria-pressed="false">Creative</button>
 </div>
-<p id="project-count" aria-live="polite">Showing 6 of 13 projects</p>
+<p id="project-count" aria-live="polite">Showing 3 of 12 projects</p>
 <div id="project-empty" class="project-empty" hidden>
 <p>No projects found. Try a different keyword or browse all projects.</p>
 <button type="button" id="reset-project-search" class="button secondary">Show all projects</button>
 </div>
 <div class="project-grid featured-grid" id="project-results">
-<article class="project-card systems-card project-spotlight" data-category="systems" id="patientflow">
-<div class="project-top"><span>01 / BACKEND &amp; MICROSERVICES</span><span class="source-badge">Public source</span></div>
-<h3><a class="project-link" href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">PatientFlow Cloud</a></h3>
-<p>A healthcare backend built by following a video tutorial, to learn how an authenticated gateway, gRPC calls, and Kafka events connect patient, billing, and analytics services.</p>
-<div class="tags"><span>Java</span><span>Spring Boot</span><span>gRPC / Kafka</span></div>
-<figure class="project-mark project-visual visual--services" role="img" aria-label="PatientFlow service architecture: an authenticated API gateway, patient and billing services communicating through gRPC, and Kafka events consumed by analytics.">
-<div class="visual-caption"><span>SERVICE ARCHITECTURE</span><span>01</span></div>
-<div class="service-map" aria-hidden="true">
-<div class="visual-node service-gateway"><span>API gateway</span><small>JWT · request routing</small></div>
-<div class="visual-connector"></div>
-<div class="service-pair"><div class="visual-node">Patient</div><span class="service-protocol">gRPC ↔</span><div class="visual-node">Billing</div></div>
-<div class="visual-connector"><span>Kafka events</span></div>
-<div class="visual-node service-analytics"><span>Analytics</span><small>Event logging</small></div>
-</div>
-<figcaption>Request routing <span>→</span> Service boundaries <span>→</span> Events</figcaption>
-</figure>
-<div class="project-actions"><a class="project-demo" href="project-notes.html#patientflow"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-</article>
-<article class="project-card project-row systems-card" data-category="systems" id="life-preference">
-<div class="project-heading"><div class="project-top"><span>02 / BACKEND APPLICATION</span><span class="source-badge">Public source</span></div>
-<h3><a class="project-link" href="https://github.com/lorendw7/Life-Preference" target="_blank" rel="noopener noreferrer">Life Preference</a></h3></div>
-<div class="project-summary"><p>A merchant-review app based on the Heima Dianping course, where I explored Redis caching, shared login sessions, and asynchronous coupon orders.</p>
-<div class="tags"><span>Spring Boot</span><span>Redis</span><span>MySQL</span></div></div>
-<div class="project-actions"><a class="project-demo" href="project-notes.html#life-preference"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/Life-Preference" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-</article>
-<article class="project-card project-row systems-card" data-category="systems" id="gitlet">
-<div class="project-heading"><div class="project-top"><span>03 / VERSION CONTROL</span><span class="source-badge">Local study · 2025</span></div>
-<h3><a class="project-link" href="project-notes.html#gitlet">Gitlet</a></h3></div>
-<div class="project-summary"><p>A small version-control system built while studying CS61B: file snapshots, staging, commits, and branches. I wrote all the command logic myself, without AI. Merging still has known limits, and the source is not public.</p>
-<div class="tags"><span>Java</span><span>Data structures</span><span>File persistence</span></div></div>
-<div class="project-actions"><a class="project-demo" href="project-notes.html#gitlet"><span>Implementation notes ↗</span></a></div>
-</article>
-<article class="project-card project-row systems-card" data-category="systems" id="procmon">
-<div class="project-heading"><div class="project-top"><span>04 / LINUX SYSTEMS</span><span class="source-badge">Public source</span></div>
-<h3><a class="project-link" href="https://github.com/lorendw7/Procmon" target="_blank" rel="noopener noreferrer">Procmon</a></h3></div>
-<div class="project-summary"><p>A completed fill-in exercise: a small Linux process monitor in C. The skeleton (options, main loop, printing) was given. I wrote the parts that read <code>/proc</code>, parse the fields, and calculate CPU usage.</p>
-<div class="tags"><span>C</span><span>Linux / procfs</span><span>POSIX</span></div></div>
-<div class="project-actions"><a class="project-demo" href="project-notes.html#procmon"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/Procmon" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-</article>
-<article class="project-card project-row apps-card" data-category="apps" id="agent-skills">
-<div class="project-heading"><div class="project-top"><span>05 / FULL-STACK APPLICATION</span><span class="source-badge">Public source</span></div>
-<h3><a class="project-link" href="https://github.com/lorendw7/Agent-Skills-Manager" target="_blank" rel="noopener noreferrer">Agent Skills Manager</a></h3></div>
-<div class="project-summary"><p>A place to write and organize Markdown agent skills, with a dashboard for editing and a public gallery for sharing.</p>
-<div class="tags"><span>Next.js</span><span>Prisma</span><span>PostgreSQL</span></div></div>
-<div class="project-actions"><a class="project-demo" href="project-notes.html#agent-skills"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/Agent-Skills-Manager" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-</article>
-<article class="project-card apps-card project-spotlight project-spotlight--reverse" data-category="apps" data-live id="inkline">
-<div class="project-top"><span>06 / SHIPPED WEB APPLICATION</span><span class="live-badge">Live website</span></div>
+<article class="project-card apps-card project-spotlight" data-category="apps" data-live id="inkline">
+<div class="project-top"><span>01 / SHIPPED WEB APPLICATION</span><span class="live-badge">Live website</span></div>
 <h3><a class="project-link" href="https://lorendw7.github.io/inkline/" target="_blank" rel="noopener noreferrer" aria-label="Inkline live app (opens in a new tab)">Inkline</a></h3>
-<p>Open a PDF, add your signature, and download the result without uploading your file. Rotated and encrypted PDFs are not supported.</p>
+<p>Open a PDF, add your signature, and download the result without uploading your file. I designed and built it myself. Rotated and encrypted PDFs are not supported.</p>
 <div class="tags"><span>React</span><span>TypeScript</span><span>PDF.js / pdf-lib</span></div>
 <a class="project-mark live-preview website-preview" href="https://lorendw7.github.io/inkline/" target="_blank" rel="noopener noreferrer" aria-label="Open Inkline website (opens in a new tab)">
 <span class="preview-address"><span class="preview-dots" aria-hidden="true">● ● ●</span><span>lorendw7.github.io/inkline</span><span aria-hidden="true">↗</span></span>
@@ -218,55 +154,57 @@
 </a>
 <div class="project-actions"><a class="project-demo live-cta" href="https://lorendw7.github.io/inkline/" target="_blank" rel="noopener noreferrer" aria-label="Try Inkline (opens in a new tab)"><span>Try the live app</span><span class="link-arrow" aria-hidden="true">↗</span></a><a class="project-demo secondary" href="project-notes.html#inkline"><span>Implementation notes ↗</span></a></div>
 </article>
+<article class="project-card project-row systems-card" data-category="systems" id="gitlet">
+<div class="project-heading"><div class="project-top"><span>02 / VERSION CONTROL</span><span class="source-badge">Self-study · 2025</span></div>
+<h3><a class="project-link" href="project-notes.html#gitlet">Gitlet</a></h3></div>
+<div class="project-summary"><p>A small Git in Java, built while studying UC Berkeley's CS61B: content-addressed snapshots, staging, branches, and three-way merge. The course gave the spec and an empty skeleton; I wrote all the command logic, about 2,000 lines, without AI. Merge still has known bugs, and the source stays private under the course's rules.</p>
+<div class="tags"><span>Java</span><span>Data structures</span><span>File persistence</span></div></div>
+<div class="project-actions"><a class="project-demo" href="project-notes.html#gitlet"><span>Implementation notes ↗</span></a></div>
+</article>
+<article class="project-card project-row ai-card" data-category="ai" id="lingograph-agent">
+<div class="project-heading"><div class="project-top"><span>03 / AI AGENT</span><span class="source-badge">Course-based · AI-assisted</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">LingoGraph Agent</a></h3></div>
+<div class="project-summary"><p>A language-learning agent from a JetBrains course, then measured and extended. I set the plan (measure, fix, measure again, deploy); an AI coding assistant wrote the code. After the fixes, fully correct runs in an automated evaluation rose from 50/60 to 60/60. It runs as a FastAPI service in Docker, with tests on GitHub Actions.</p>
+<div class="tags"><span>LangGraph</span><span>FastAPI</span><span>Evaluation</span></div></div>
+<div class="project-actions"><a class="project-demo" href="project-notes.html#lingograph-agent"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+</article>
 </div>
 <details class="more-projects" id="more-projects">
-<summary><span>More projects (7)</span><span aria-hidden="true">＋</span></summary>
+<summary><span>More projects (9)</span><span aria-hidden="true">＋</span></summary>
 <div class="project-grid archive-grid">
-<article class="project-card ai-card" data-category="ai">
-<div class="project-top"><span>07 / LANGUAGE MODEL</span><span>↗</span></div>
+<article class="project-card systems-card" data-category="systems" id="procmon">
+<div class="project-top"><span>04 / LINUX SYSTEMS</span><span>Fill-in exercise</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/Procmon" target="_blank" rel="noopener noreferrer">Procmon</a></h3>
+<p>A small <code>top</code>-like process monitor in C. An AI assistant gave me the skeleton (options, main loop, printing); I wrote the parts that read <code>/proc</code>, parse the fields, and calculate CPU usage.</p>
+<div class="tags"><span>C</span><span>Linux / procfs</span><span>POSIX</span></div>
+<div class="project-actions"><a class="project-demo" href="project-notes.html#procmon"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/Procmon" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+</article>
+<article class="project-card ai-card" data-category="ai" id="llm-forge">
+<div class="project-top"><span>05 / LANGUAGE MODEL</span><span>Book-based</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/LLM-Forge" target="_blank" rel="noopener noreferrer">LLM Forge</a></h3>
-<p>A study of Transformers, data pipelines, pretraining, and fine-tuning, following Build a Large Language Model (From Scratch).</p>
+<p>A GPT-style model built in PyTorch while working through the book Build a Large Language Model (From Scratch): data pipeline, attention, pretraining, and fine-tuning.</p>
 <div class="tags"><span>Python</span><span>PyTorch</span><span>Transformer</span></div>
 </article>
-<article class="project-card ai-card" data-category="ai">
+<article class="project-card ai-card" data-category="ai" id="first-agent">
+<div class="project-top"><span>06 / RETRIEVAL</span><span>Tutorial project</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/First_Agent" target="_blank" rel="noopener noreferrer">First Agent</a></h3>
+<p>A beginner local RAG program, built by following a tutorial: restaurant reviews are embedded with Ollama and stored in Chroma, and the five closest reviews go to Gemma 3 to answer a question.</p>
+<div class="tags"><span>LangChain</span><span>Ollama</span><span>Chroma</span></div>
+</article>
+<article class="project-card ai-card" data-category="ai" id="knowledge-graph-generator">
+<div class="project-top"><span>07 / KNOWLEDGE GRAPHS</span><span>↗</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/Knowledge-Graph-Generator" target="_blank" rel="noopener noreferrer">Knowledge Graph Generator</a></h3>
+<p>Turns text into an interactive knowledge graph with GPT-4o and LangChain's graph transformer, with optional node-type limits and a Streamlit page.</p>
+<div class="tags"><span>Python</span><span>LangChain</span><span>Streamlit</span></div>
+</article>
+<article class="project-card ai-card" data-category="ai" id="goat-notes">
 <div class="project-top"><span>08 / AI APPLICATION</span><span>↗</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/Goat-Notes" target="_blank" rel="noopener noreferrer">Goat Notes</a></h3>
 <p>Save notes to your account, then ask questions about them with DeepSeek. Answers draw on the notes you've written.</p>
 <div class="tags"><span>Next.js</span><span>Supabase</span><span>DeepSeek</span></div>
 </article>
-<article class="project-card ai-card" data-category="ai" id="knowledge-graph-generator">
-<div class="project-top"><span>09 / KNOWLEDGE GRAPHS</span><span>↗</span></div>
-<h3><a class="project-link" href="https://github.com/lorendw7/Knowledge-Graph-Generator" target="_blank" rel="noopener noreferrer">Knowledge Graph Generator</a></h3>
-<p>Turns text into an interactive knowledge graph with GPT-4o and LangChain's graph transformer, with optional node-type limits and a Streamlit page.</p>
-<div class="tags"><span>Python</span><span>LangChain</span><span>Streamlit</span></div>
-</article>
-<article class="project-card ai-card" data-category="ai" id="first-agent">
-<div class="project-top"><span>10 / RETRIEVAL</span><span>↗</span></div>
-<h3><a class="project-link" href="https://github.com/lorendw7/First_Agent" target="_blank" rel="noopener noreferrer">First Agent</a></h3>
-<p>My first local RAG program: restaurant reviews are embedded with Ollama and stored in Chroma, and the five closest reviews go to Gemma 3 to answer a question.</p>
-<div class="tags"><span>LangChain</span><span>Ollama</span><span>Chroma</span></div>
-</article>
-<article class="project-card ai-card" data-category="ai" id="lingograph-agent">
-<div class="project-top"><span>11 / AI AGENT</span><span>↗</span></div>
-<h3><a class="project-link" href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">LingoGraph Agent</a></h3>
-<p>A language-learning agent from a course, then measured and extended. I chose what to measure and fix; an AI coding assistant wrote the code. After fixes, all 60 evaluation runs were fully correct (50/60 before). It switches between local Ollama and Gemini and runs as a FastAPI service with a React page, in Docker, with tests on GitHub Actions.</p>
-<div class="tags"><span>LangGraph</span><span>FastAPI</span><span>Evaluation</span></div>
-<div class="project-actions"><a class="project-demo" href="project-notes.html#lingograph-agent"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
-</article>
-<article class="project-card creative-card" data-category="creative" data-live id="starry-eyes">
-<div class="project-top"><span>12 / CREATIVE CODING</span><span class="live-badge">Live website</span></div>
-<h3><a class="project-link" href="https://starry-eyes.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Starry-Eyes live website (opens in a new tab)">Starry-Eyes</a></h3>
-<p>Interactive 3D artwork with an audio-reactive starfield and cinematic camera movement. Recipient access is required.</p>
-<div class="tags"><span>Three.js</span><span>WebGL</span><span>Web Audio</span></div>
-<a class="project-mark live-preview website-preview" href="https://starry-eyes.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Starry-Eyes website (opens in a new tab)">
-<span class="preview-address"><span class="preview-dots" aria-hidden="true">● ● ●</span><span>starry-eyes.vercel.app</span><span aria-hidden="true">↗</span></span>
-<img src="assets/projects/starry-eyes-1280.webp?v=20261015-art" srcset="assets/projects/starry-eyes-640.webp?v=20261015-art 640w, assets/projects/starry-eyes-1280.webp?v=20261015-art 1280w" sizes="(max-width:650px) calc(100vw - 48px), (max-width:1000px) 50vw, 600px" width="1280" height="800" loading="lazy" decoding="async" alt="Starry-Eyes rendered artwork: a luminous painted eye floating among stars, with vertical calligraphy.">
-<span class="preview-caption"><span>Rendered starfield · Access required</span><span class="preview-cta">Visit website <span aria-hidden="true">↗</span></span></span>
-</a>
-<div class="project-actions"><a class="project-demo live-cta" href="https://starry-eyes.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Explore Starry-Eyes (opens in a new tab)"><span>Open live website</span><span class="link-arrow" aria-hidden="true">↗</span></a></div>
-</article>
 <article class="project-card creative-card" data-category="creative" data-live id="balloonshooter">
-<div class="project-top"><span>13 / GAME DEVELOPMENT</span><span>IN DEVELOPMENT</span></div>
+<div class="project-top"><span>09 / GAME DEVELOPMENT</span><span>IN DEVELOPMENT</span></div>
 <h3><a class="project-link" href="https://lorendw7.github.io/BalloonBarrage/en/" target="_blank" rel="noopener noreferrer" aria-label="BalloonBarrage project website (opens in a new tab)">BalloonShooter / BalloonBarrage</a></h3>
 <p>A Unity / C# music-and-paint shooter: pop balloons to the beat and paint the studio. A Windows demo build is published as a pre-release; an explorable music town is still being planned.</p>
 <div class="tags"><span>Unity</span><span>C#</span><span>Input System</span></div>
@@ -276,6 +214,27 @@
 <span class="preview-caption"><span>Project website · In development</span><span class="preview-cta">Visit website <span aria-hidden="true">↗</span></span></span>
 </a>
 <div class="project-actions"><a class="project-demo live-cta" href="https://lorendw7.github.io/BalloonBarrage/en/" target="_blank" rel="noopener noreferrer" aria-label="Visit the BalloonBarrage project website (opens in a new tab)"><span>Visit project website</span><span class="link-arrow" aria-hidden="true">↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/BalloonBarrage" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+</article>
+<article class="project-card systems-card" data-category="systems" id="patientflow">
+<div class="project-top"><span>10 / BACKEND &amp; MICROSERVICES</span><span>Tutorial project</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">PatientFlow Cloud</a></h3>
+<p>A healthcare backend built by following a video tutorial, to learn how an authenticated gateway, gRPC calls, and Kafka events connect services. Billing is a stub, and the AWS stack has run only on LocalStack.</p>
+<div class="tags"><span>Java</span><span>Spring Boot</span><span>gRPC / Kafka</span></div>
+<div class="project-actions"><a class="project-demo" href="project-notes.html#patientflow"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+</article>
+<article class="project-card systems-card" data-category="systems" id="life-preference">
+<div class="project-top"><span>11 / BACKEND APPLICATION</span><span>Course project</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/Life-Preference" target="_blank" rel="noopener noreferrer">Life Preference</a></h3>
+<p>A merchant-review app built by following the Heima Dianping course, to learn Redis caching, shared login sessions, and asynchronous coupon orders.</p>
+<div class="tags"><span>Spring Boot</span><span>Redis</span><span>MySQL</span></div>
+<div class="project-actions"><a class="project-demo" href="project-notes.html#life-preference"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/Life-Preference" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+</article>
+<article class="project-card apps-card" data-category="apps" id="agent-skills">
+<div class="project-top"><span>12 / FULL-STACK APPLICATION</span><span>Tutorial project</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/Agent-Skills-Manager" target="_blank" rel="noopener noreferrer">Agent Skills Manager</a></h3>
+<p>A place to write and share Markdown agent skills, built by following a tutorial: a dashboard for editing and a public gallery.</p>
+<div class="tags"><span>Next.js</span><span>Prisma</span><span>PostgreSQL</span></div>
+<div class="project-actions"><a class="project-demo" href="project-notes.html#agent-skills"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/Agent-Skills-Manager" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
 </article>
 </div>
 </details>
@@ -293,15 +252,15 @@
 <article class="now-card now-card--science" id="context-bridge">
 <div class="now-card__top"><span>01 / RA RESEARCH</span><span class="status-pill">EARLY PROTOTYPE</span></div>
 <h3><a href="https://lorendw7.github.io/kyudai-llm-context-bridge/" target="_blank" rel="noopener noreferrer">Kyudai LLM Context Bridge</a></h3>
-<p>I'm exploring how to carry useful context from one language model to another, with plans for source-linked memory and separate user and laboratory scopes.</p>
-<div class="now-card__facts"><span><b>Built</b> Go API with Bearer authentication, owner-scoped sessions, a model allowlist, a turn state machine with replay checks, atomic admission of concurrent turns, a bounded executor that switches A → B → A with test models, and generation deadlines, cancellation, and refusal of late answers</span><span><b>Next</b> Assembling the history a model reads after a switch back</span></div>
-<details class="scope-details"><summary>Architecture &amp; current limits</summary><p>December 10, 2026: sessions are in memory; responses contain metadata. Switching A → B → A runs only in memory with test models, and the turn engine is exercised by tests, not yet reachable over HTTP. Turns over HTTP, real model adapters, memory, persistence, and a command-line client remain planned. The plan verifies the work through the CLI and API first and adds a research UI afterwards. The design uses Go, Ollama, and Python/Mem0. Website examples are synthetic; quality and token savings are unmeasured. Not an official university service.</p></details>
+<p>A Go service, built with the standard library only, that keeps a conversation's context when users switch between language models. It is the prototype for my research assistant work. I write the core feature code; an AI assistant writes most of the tests.</p>
+<div class="now-card__facts"><span><b>Built</b> Token authentication, owner-scoped sessions, a turn state machine, atomic admission of concurrent turns, and a bounded worker pool with deadlines and cancellation. Switching A → B → A in one session works with test models.</span><span><b>Next</b> Assembling the history a model reads when the conversation switches back to it</span></div>
+<details class="scope-details"><summary>Who wrote what &amp; current limits</summary><p>As of December 10, 2026. I write the core feature code. Since December, an AI assistant has shown me reference code and explained it, and I type it in and review it. The assistant writes most of the tests, the docs, and the project website. Sessions live in memory, and turns are not yet reachable over HTTP. Real models, persistence, and comparing context strategies are planned. Answer quality and token use have not been measured, and the website's examples are synthetic. Not an official university service.</p></details>
 <div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/kyudai-llm-context-bridge/" target="_blank" rel="noopener noreferrer">Project website ↗</a><a class="project-demo secondary" href="https://github.com/lorendw7/kyudai-llm-context-bridge" target="_blank" rel="noopener noreferrer">Source &amp; plan ↗</a></div>
 </article>
 <article class="now-card now-card--platform" id="cadence">
 <div class="now-card__top"><span>02 / PERSONAL SOFTWARE</span><span class="status-pill">IN DEVELOPMENT</span></div>
 <h3><a href="https://lorendw7.github.io/Cadence/" target="_blank" rel="noopener noreferrer">Cadence</a></h3>
-<p>A planner for work and study, built while learning Flutter and Dart. Selected for Kyushu University's QREC Idea Challenge 2nd in December 2026. This project is supported by the Kyushu University Fund. Endorsed by the Robert T. Huang Entrepreneurship Center of Kyushu University (QREC)</p>
+<p>A planner for work and study, built while learning Flutter and Dart. I set the rules and wrote the task model and the saving logic by hand; an AI coding assistant wrote the rest and the tests. Selected for Kyushu University's QREC Idea Challenge 2nd in December 2026. This project is supported by the Kyushu University Fund. Endorsed by the Robert T. Huang Entrepreneurship Center of Kyushu University (QREC)</p>
 <div class="now-card__facts"><span><b>Built</b> Task input and validation, title editing, completion, deletion, undo, and title copying</span><span><b>Next</b> A Web edition first: deadlines, plans, and the Today and Week pages, then saving on a server</span></div>
 <details class="scope-details"><summary>Platforms &amp; current limits</summary><p>December 9, 2026: tasks stay in memory; saving, sign-in, and the full planner remain planned. The Web edition comes first, then Windows; the earlier Android route is paused. The website shows the design, not a released app. The QREC selection supports a planned study with users; it is not a university app or a release.</p></details>
 <div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/Cadence/" target="_blank" rel="noopener noreferrer">Project website ↗</a><a class="project-demo secondary" href="https://github.com/lorendw7/Cadence" target="_blank" rel="noopener noreferrer">Source &amp; plan ↗</a></div>
@@ -332,20 +291,14 @@
 <div class="learning-log__footer"><span><span class="terminal-prompt" aria-hidden="true">$</span> read · experiment · understand<span class="terminal-cursor" aria-hidden="true"></span></span><span class="learning-log__footer-note">ONE QUESTION AT A TIME</span></div>
 </aside>
 <details class="workbench-more">
-<summary>Also in progress <span>Handloop · Pylox</span></summary>
+<summary>Also in progress <span>Handloop</span></summary>
 <div class="now-grid now-grid--secondary">
 <article class="now-card now-card--science" id="handloop">
 <div class="now-card__top"><span>03 / AI AGENTS</span><span class="status-pill">IN PROGRESS</span></div>
-<h3>Handloop</h3>
+<h3><a href="https://github.com/lorendw7/handloop" target="_blank" rel="noopener noreferrer">Handloop</a></h3>
 <p>A bug-fixing coding agent whose loop I am writing by hand in Python, without an agent framework, measured against the same agent built with LangGraph. No Handloop results yet.</p>
-<div class="now-card__facts"><span><b>Built</b> 30 bug-fixing tasks with hidden tests, a scorer, and the LangGraph baseline (an AI coding assistant wrote these)</span><span><b>Next</b> The loop and the model call, by hand; then a finish check and an ablation of each loop feature</span></div>
-</article>
-<article class="now-card now-card--platform" id="pylox">
-<div class="now-card__top"><span>04 / PROGRAMMING LANGUAGES</span><span class="status-pill">DESIGN STAGE</span></div>
-<h3><a href="https://github.com/lorendw7/Pylox" target="_blank" rel="noopener noreferrer">Pylox</a></h3>
-<p>A small scripting language with a tree-walking interpreter in Python, inspired by Lox but with its own syntax. No code runs yet.</p>
-<div class="now-card__facts"><span><b>Built</b> Language draft, architecture, lesson plan, and project website</span><span><b>Next</b> Lexer, parser, interpreter, and REPL</span></div>
-<div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/Pylox/" target="_blank" rel="noopener noreferrer">Project website ↗</a><a class="project-demo secondary" href="https://github.com/lorendw7/Pylox" target="_blank" rel="noopener noreferrer">Design docs &amp; roadmap ↗</a></div>
+<div class="now-card__facts"><span><b>Built</b> 30 bug-fixing tasks with hidden tests, a scorer, and the LangGraph baseline (an AI coding assistant wrote these)</span><span><b>Next</b> Finishing the hand-written loop, then comparing it with the baseline</span></div>
+<div class="project-actions"><a class="project-demo" href="https://github.com/lorendw7/handloop" target="_blank" rel="noopener noreferrer">Source &amp; plan ↗</a></div>
 </article>
 </div>
 </details>
@@ -357,7 +310,7 @@
 <div class="about-intro">
 <p class="eyebrow"><span class="chapter-seal" aria-hidden="true">IV</span>04 / ABOUT</p>
 <h2 id="about-title">A little background.</h2>
-<p>I'm pursuing an M.S. in Information Science and Electrical Engineering at Kyushu University. I work on language models, software systems, and reproducible experiments.</p>
+<p>I'm pursuing an M.S. in Information Science and Electrical Engineering at Kyushu University, finishing in March 2028. I work on LLM evaluation, software systems, and reproducible experiments.</p>
 <img class="portrait" src="assets/portrait-240.webp" alt="Illustrated portrait of Shandong He" width="96" height="96" loading="lazy">
 </div>
 <ol class="experience-list" aria-label="Work and education timeline">
@@ -366,7 +319,7 @@
 <div class="experience-entry">
 <h3>Research Assistant</h3>
 <p class="experience-place">Kyushu University · Ono Laboratory</p>
-<p>Research Institute for Information Technology. Investigating <a href="#context-bridge">context continuity across language models</a>.</p>
+<p>Research Institute for Information Technology. Building <a href="#context-bridge">Kyudai LLM Context Bridge</a>, a Go service for keeping a conversation's context when users switch between language models.</p>
 </div>
 </li>
 <li>
@@ -374,7 +327,7 @@
 <div class="experience-entry">
 <h3>Independent Consultant</h3>
 <p class="experience-place">GADE UNION · Remote from Japan</p>
-<p>Quality checks and delivery of tasks for a scientific agent benchmark: packaging expert-written tasks with Docker environments and deterministic graders, then adding automated checks for leaked answers and for graders that pass wrong answers. Also benchmark analysis and cross-embodiment evaluation.</p>
+<p>Quality checks and delivery of tasks for a scientific-research agent benchmark: packaging domain experts' tasks with Docker environments and deterministic graders, solving each task myself, and adding automated checks for leaked answers and for graders that pass wrong answers. I designed the checks and verified the results; an AI coding assistant wrote most of the code. Co-first author of a robot-learning paper from this work (under review).</p>
 <p class="experience-note">GADE INNOVATIONS PTE. LTD., Singapore.</p>
 </div>
 </li>
@@ -415,7 +368,7 @@
 <section class="skills-section" aria-label="Technical skills">
 <div>
 <span class=small-label>LANGUAGES</span>
-<ul class="skill-list"><li>Python</li><li>Go</li><li><a href="#patientflow">Java<span aria-hidden="true"> ↑</span></a></li><li>C/C++</li><li>JavaScript</li><li>TypeScript</li></ul>
+<ul class="skill-list"><li>Python</li><li><a href="#context-bridge">Go<span aria-hidden="true"> ↑</span></a></li><li><a href="#gitlet">Java<span aria-hidden="true"> ↑</span></a></li><li>C/C++</li><li>JavaScript</li><li>TypeScript</li></ul>
 </div>
 <div>
 <span class=small-label>MODELS &amp; EXPERIMENTS</span>
@@ -423,7 +376,7 @@
 </div>
 <div>
 <span class=small-label>APPLICATIONS &amp; SYSTEMS</span>
-<ul class="skill-list"><li><a href="#patientflow">Spring Boot<span aria-hidden="true"> ↑</span></a></li><li><a href="#inkline">React<span aria-hidden="true"> ↑</span></a></li><li>Vue</li><li><a href="#life-preference">Redis<span aria-hidden="true"> ↑</span></a></li><li>Docker</li><li><a href="#procmon">Linux<span aria-hidden="true"> ↑</span></a></li></ul>
+<ul class="skill-list"><li>Spring Boot</li><li><a href="#inkline">React<span aria-hidden="true"> ↑</span></a></li><li>Vue</li><li>Redis</li><li>Docker</li><li><a href="#procmon">Linux<span aria-hidden="true"> ↑</span></a></li></ul>
 </div>
 </section>
 <section class="contact-section" id="contact">
@@ -433,7 +386,8 @@
 <div class="contact-details">
 <p>Interested in language models or useful software? I'd be glad to exchange ideas.</p>
 <dl class="phd-facts">
-<div><dt>Interests</dt><dd>Agent evaluation, language models &amp; software systems</dd></div>
+<div><dt>Interests</dt><dd>LLM evaluation, language models &amp; software systems</dd></div>
+<div><dt>Languages</dt><dd>Chinese (native) · English (TOEFL iBT 83) · Japanese (elementary, N5–N4 level; taking classes at Kyushu University)</dd></div>
 <div><dt>Expected M.S. completion</dt><dd>March 2028 · Kyushu University</dd></div>
 </dl>
 <div class="contact-actions">

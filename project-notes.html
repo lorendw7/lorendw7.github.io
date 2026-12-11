@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Project notes — Shandong He</title>
-<meta name="description" content="How seven of Shandong He's software projects work: design decisions, implementation details, and what still needs work.">
+<meta name="description" content="How seven of Shandong He's software projects work: design decisions, who wrote which parts, and what still needs work.">
 <meta name="theme-color" content="#0b1620">
 <link rel="icon" href="assets/favicon.svg?v=monochrome-20261009" type="image/svg+xml">
 <script src="navigation.js?v=20261205-lingograph" defer></script>
@@ -23,48 +23,49 @@
 <section class="case-hero">
 <p class="eyebrow">BEHIND THE PROJECTS / 01—07</p>
 <h1>Project notes.</h1>
-<p>A closer look at how these projects work, the decisions behind them, and the parts I'd like to improve. I've included links to the code wherever it's public.</p>
+<p>A closer look at how these projects work, who wrote which parts, and what I'd like to improve. The last three were built by following a tutorial or a course. Links to the code are included wherever it's public.</p>
 </section>
 <nav class="case-reading-nav" id="case-navigation" aria-label="Project notes">
 <span class="small-label">ON THIS PAGE</span>
 <ul class="project-shortcuts case-reading-links">
-<li><a href="#patientflow">01 PatientFlow Cloud</a></li>
-<li><a href="#life-preference">02 Life Preference</a></li>
-<li><a href="#gitlet">03 Gitlet</a></li>
+<li><a href="#inkline">01 Inkline</a></li>
+<li><a href="#gitlet">02 Gitlet</a></li>
+<li><a href="#lingograph-agent">03 LingoGraph Agent</a></li>
 <li><a href="#procmon">04 Procmon</a></li>
-<li><a href="#agent-skills">05 Agent Skills Manager</a></li>
-<li><a href="#inkline">06 Inkline</a></li>
-<li><a href="#lingograph-agent">07 LingoGraph Agent</a></li>
+<li><a href="#patientflow">05 PatientFlow Cloud</a></li>
+<li><a href="#life-preference">06 Life Preference</a></li>
+<li><a href="#agent-skills">07 Agent Skills Manager</a></li>
 </ul>
 </nav>
 
-<section class="case-study" id="patientflow" aria-labelledby="patient-title">
-<div class="case-heading"><span class="eyebrow">01 / BACKEND SYSTEM</span><h2 id="patient-title">PatientFlow Cloud</h2><p>A Spring Boot microservices learning project, built by following a video tutorial, spanning patient records, billing, analytics, and authentication.</p></div>
+<section class="case-study" id="inkline" aria-labelledby="inkline-title">
+<div class="case-heading"><span class="eyebrow">01 / BROWSER PRODUCT</span><h2 id="inkline-title">Inkline</h2><p>Open a PDF, draw and place a signature, then export the document in the browser. I designed and built it myself.</p></div>
+<figure class="case-image"><img src="assets/projects/inkline-1280.webp" alt="Inkline's browser interface with a sample PDF and signature placement controls" width="1280" height="800" loading="lazy"><figcaption>Adding a signature in Inkline, using a sample document.</figcaption></figure>
 <div class="case-facts">
-<article><span class="small-label">IMPLEMENTATION</span><p>An API gateway routes requests and asks the auth service to validate each JWT. Creating a patient calls the billing service over gRPC and publishes a Kafka event that analytics consumes.</p></article>
-<article><span class="small-label">DESIGN CHOICES</span><p>gRPC is used where the caller needs an answer right away, and Kafka where the reader can process the event later. Each service has a Dockerfile, and an AWS CDK stack describes the infrastructure.</p></article>
-<article><span class="small-label">LIMITS</span><p>The design and code follow the tutorial. Billing is a stub, and analytics only logs events. The token's role is unused, so there is no authorization, and creating a patient is not atomic. The stack has run only on LocalStack, a local AWS emulator.</p></article>
+<article><span class="small-label">IMPLEMENTATION</span><p>PDF.js renders pages to canvas; pdf-lib embeds signatures in PDF page coordinates. Placement survives viewport resizing.</p></article>
+<article><span class="small-label">DESIGN CHOICES</span><p>Files stay in the browser tab. The production Content Security Policy uses <code>connect-src 'none'</code> to block script-initiated network requests.</p></article>
+<article><span class="small-label">TRY IT &amp; READ MORE</span><p>The live app lets you try the full flow, from opening a PDF to downloading the signed file. The architecture notes explain how it works. Rotated and encrypted PDFs are not supported.</p></article>
 </div>
-<div class="case-links"><a href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/PatientFlow-Cloud/tree/main/integration-tests" target="_blank" rel="noopener noreferrer">Integration tests ↗</a><a href="https://github.com/lorendw7/PatientFlow-Cloud/tree/main/infrastructure" target="_blank" rel="noopener noreferrer">Infrastructure config ↗</a></div>
-</section>
-
-<section class="case-study" id="life-preference" aria-labelledby="life-title">
-<div class="case-heading"><span class="eyebrow">02 / REDIS &amp; BACKEND APPLICATION</span><h2 id="life-title">Life Preference</h2><p>A Spring Boot merchant-review learning project based on the Heima Dianping course, exploring Redis through login, caching, and coupon flash sales.</p></div>
-<div class="case-facts">
-<article><span class="small-label">LOGIN &amp; CACHING</span><p>Redis stores shared sessions, with interceptors checking login state. Merchant queries use Cache Aside caching with update and expiration handling.</p></article>
-<article><span class="small-label">ASYNCHRONOUS ORDERS</span><p>A Lua script validates each purchase request. A background Redis Streams consumer then creates the order using a Redisson user lock, a duplicate-order check, and a MySQL transaction. It also handles acknowledgments and pending messages.</p></article>
-<article><span class="small-label">ROOM TO IMPROVE</span><p>The flash-sale script, order service, and database schema follow the course implementation. The worker uses a single-thread executor and a fixed consumer identity, so running multiple workers would need further design and testing.</p></article>
-</div>
-<div class="case-links"><a href="https://github.com/lorendw7/Life-Preference" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/Life-Preference/blob/main/backend/hm-dianping/src/main/java/com/hmdp/service/impl/VoucherOrderServiceImpl.java" target="_blank" rel="noopener noreferrer">Order processing ↗</a><a href="https://github.com/lorendw7/Life-Preference/blob/main/backend/hm-dianping/src/main/resources/seckill.lua" target="_blank" rel="noopener noreferrer">Flash-sale Lua script ↗</a></div>
+<div class="case-links"><a href="https://lorendw7.github.io/inkline/" target="_blank" rel="noopener noreferrer">Live app ↗</a><a href="https://github.com/lorendw7/inkline" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://github.com/lorendw7/inkline/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture notes ↗</a></div>
 </section>
 
 <section class="case-study" id="gitlet" aria-labelledby="gitlet-title">
-<div class="case-heading"><span class="eyebrow">03 / VERSION CONTROL</span><h2 id="gitlet-title">Gitlet</h2><p>A CS61B-based Java learning project exploring object persistence, commit graphs, and branch state through version control.</p></div>
+<div class="case-heading"><span class="eyebrow">02 / VERSION CONTROL</span><h2 id="gitlet-title">Gitlet</h2><p>A small Git in Java, built while studying UC Berkeley's CS61B: object persistence, commit graphs, and branch state.</p></div>
 <div class="case-facts">
 <article><span class="small-label">SNAPSHOTS &amp; STORAGE</span><p>Blobs hold file contents; commits map file names to blob IDs and store parent references. Serialized objects are persisted under SHA-1 IDs, with separate addition and removal staging areas.</p></article>
 <article><span class="small-label">GRAPHS &amp; STATE</span><p>Branch references locate commits. Graph traversal collects common ancestors; snapshot comparisons identify changes and produce conflict markers. Push, fetch, and pull work with another local repository directory, not Git network protocols. The course gave the specification and an empty skeleton; I wrote all the command logic, about 2,000 lines, without AI.</p></article>
-<article><span class="small-label">CHECKS &amp; LIMITS</span><p>The local source was compiled in an isolated directory to check basic commit and branch flows. Branch-reference updates during merging and fast-forward behavior still need work. The source repository is not currently public.</p></article>
+<article><span class="small-label">CHECKS &amp; LIMITS</span><p>The local source was compiled in an isolated directory to check basic commit and branch flows. Branch-reference updates during merging and fast-forward behavior still have known bugs. The source stays private under the course's rules.</p></article>
 </div>
+</section>
+
+<section class="case-study" id="lingograph-agent" aria-labelledby="lingograph-title">
+<div class="case-heading"><span class="eyebrow">03 / AI AGENT</span><h2 id="lingograph-title">LingoGraph Agent</h2><p>A language-learning agent from a course, then measured, fixed, and turned into a small service. I set the direction and the order; an AI coding assistant wrote the code.</p></div>
+<div class="case-facts">
+<article><span class="small-label">FROM THE COURSE</span><p>The LangGraph loop, the word and translation tools, and the word-list notebook come from Jodie Burchell's JetBrains course. A model decides which tool to call next; words come from lists graded by word frequency.</p></article>
+<article><span class="small-label">WHAT WAS ADDED</span><p>An evaluation of 20 requests × 3 runs, then fixes for what it found: tool errors go back to the model, a 12-step limit, temperature 0, and a word-list filter. Fully correct runs rose from 50/60 to 60/60. Later additions: a switch between local Ollama and Gemini, a FastAPI service with a small React page, a Docker image, 75 unit tests on GitHub Actions, and a private Cloud Run deployment. An AI coding assistant wrote this code; I decided what to build and in what order.</p></article>
+<article><span class="small-label">MEASURED LIMITS</span><p>Local <code>qwen3:8b</code> and Gemini were equally accurate (60/60 each); the local model was about twice as fast. By an LLM's labels, about 6% of beginner words are still unusable, and difficulty comes only from frequency. I checked the 40 accepted translations by hand, but not the word labels. The Anki tools over MCP are not tested yet.</p></article>
+</div>
+<div class="case-links"><a href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/LingoGraph-Agent/blob/main/eval/RESULTS.md" target="_blank" rel="noopener noreferrer">Evaluation results ↗</a><a href="https://github.com/lorendw7/LingoGraph-Agent/blob/main/docs/DEPLOY.md" target="_blank" rel="noopener noreferrer">Service &amp; deployment ↗</a></div>
 </section>
 
 <section class="case-study" id="procmon" aria-labelledby="procmon-title">
@@ -77,35 +78,34 @@
 <div class="case-links"><a href="https://github.com/lorendw7/Procmon" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/Procmon/blob/main/src/procmon.c" target="_blank" rel="noopener noreferrer">Implementation ↗</a><a href="https://github.com/lorendw7/Procmon/blob/main/Makefile" target="_blank" rel="noopener noreferrer">Build rules ↗</a></div>
 </section>
 
+<section class="case-study" id="patientflow" aria-labelledby="patient-title">
+<div class="case-heading"><span class="eyebrow">05 / BACKEND SYSTEM · TUTORIAL</span><h2 id="patient-title">PatientFlow Cloud</h2><p>A Spring Boot microservices learning project, built by following a video tutorial, spanning patient records, billing, analytics, and authentication.</p></div>
+<div class="case-facts">
+<article><span class="small-label">IMPLEMENTATION</span><p>An API gateway routes requests and asks the auth service to validate each JWT. Creating a patient calls the billing service over gRPC and publishes a Kafka event that analytics consumes.</p></article>
+<article><span class="small-label">DESIGN CHOICES</span><p>gRPC is used where the caller needs an answer right away, and Kafka where the reader can process the event later. Each service has a Dockerfile, and an AWS CDK stack describes the infrastructure.</p></article>
+<article><span class="small-label">LIMITS</span><p>The design and code follow the tutorial. Billing is a stub, and analytics only logs events. The token's role is unused, so there is no authorization, and creating a patient is not atomic. The stack has run only on LocalStack, a local AWS emulator.</p></article>
+</div>
+<div class="case-links"><a href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/PatientFlow-Cloud/tree/main/integration-tests" target="_blank" rel="noopener noreferrer">Integration tests ↗</a><a href="https://github.com/lorendw7/PatientFlow-Cloud/tree/main/infrastructure" target="_blank" rel="noopener noreferrer">Infrastructure config ↗</a></div>
+</section>
+
+<section class="case-study" id="life-preference" aria-labelledby="life-title">
+<div class="case-heading"><span class="eyebrow">06 / REDIS &amp; BACKEND · COURSE</span><h2 id="life-title">Life Preference</h2><p>A Spring Boot merchant-review learning project, built by following the Heima Dianping course, exploring Redis through login, caching, and coupon flash sales.</p></div>
+<div class="case-facts">
+<article><span class="small-label">LOGIN &amp; CACHING</span><p>Redis stores shared sessions, with interceptors checking login state. Merchant queries use Cache Aside caching with update and expiration handling.</p></article>
+<article><span class="small-label">ASYNCHRONOUS ORDERS</span><p>A Lua script validates each purchase request. A background Redis Streams consumer then creates the order using a Redisson user lock, a duplicate-order check, and a MySQL transaction. It also handles acknowledgments and pending messages.</p></article>
+<article><span class="small-label">ROOM TO IMPROVE</span><p>The flash-sale script, order service, and database schema follow the course implementation. The worker uses a single-thread executor and a fixed consumer identity, so running multiple workers would need further design and testing.</p></article>
+</div>
+<div class="case-links"><a href="https://github.com/lorendw7/Life-Preference" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/Life-Preference/blob/main/backend/hm-dianping/src/main/java/com/hmdp/service/impl/VoucherOrderServiceImpl.java" target="_blank" rel="noopener noreferrer">Order processing ↗</a><a href="https://github.com/lorendw7/Life-Preference/blob/main/backend/hm-dianping/src/main/resources/seckill.lua" target="_blank" rel="noopener noreferrer">Flash-sale Lua script ↗</a></div>
+</section>
+
 <section class="case-study" id="agent-skills" aria-labelledby="agent-title">
-<div class="case-heading"><span class="eyebrow">05 / FULL-STACK APPLICATION</span><h2 id="agent-title">Agent Skills Manager</h2><p>A workspace for writing Markdown agent skills and sharing them through a public gallery.</p></div>
+<div class="case-heading"><span class="eyebrow">07 / FULL-STACK · TUTORIAL</span><h2 id="agent-title">Agent Skills Manager</h2><p>A workspace for writing Markdown agent skills and sharing them through a public gallery, built by following a tutorial.</p></div>
 <div class="case-facts">
 <article><span class="small-label">IMPLEMENTATION</span><p>Next.js pages and routes handle skill creation, editing, account management, and public display; Prisma persists data in PostgreSQL.</p></article>
 <article><span class="small-label">DESIGN CHOICES</span><p>The documented authentication design uses bcrypt password hashing and httpOnly cookies. The public skills gallery uses incremental static regeneration (ISR).</p></article>
 <article><span class="small-label">IN THE REPOSITORY</span><p>Start with the app routes to follow the editing and publishing flow, then look at the Prisma schema for the data model. The README explains the authentication design.</p></article>
 </div>
 <div class="case-links"><a href="https://github.com/lorendw7/Agent-Skills-Manager" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/Agent-Skills-Manager/tree/main/app" target="_blank" rel="noopener noreferrer">App routes ↗</a><a href="https://github.com/lorendw7/Agent-Skills-Manager/tree/main/prisma" target="_blank" rel="noopener noreferrer">Data model ↗</a></div>
-</section>
-
-<section class="case-study" id="inkline" aria-labelledby="inkline-title">
-<div class="case-heading"><span class="eyebrow">06 / BROWSER PRODUCT</span><h2 id="inkline-title">Inkline</h2><p>Open a PDF, draw and place a signature, then export the document in the browser.</p></div>
-<figure class="case-image"><img src="assets/projects/inkline-1280.webp" alt="Inkline's browser interface with a sample PDF and signature placement controls" width="1280" height="800" loading="lazy"><figcaption>Adding a signature in Inkline, using a sample document.</figcaption></figure>
-<div class="case-facts">
-<article><span class="small-label">IMPLEMENTATION</span><p>PDF.js renders pages to canvas; pdf-lib embeds signatures in PDF page coordinates. Placement survives viewport resizing.</p></article>
-<article><span class="small-label">DESIGN CHOICES</span><p>Files stay in the browser tab. The production Content Security Policy uses <code>connect-src 'none'</code> to block script-initiated network requests.</p></article>
-<article><span class="small-label">TRY IT &amp; READ MORE</span><p>The live app lets you try the full flow, from opening a PDF to downloading the signed file. The architecture notes explain how it works. Rotated and encrypted PDFs are not supported.</p></article>
-</div>
-<div class="case-links"><a href="https://lorendw7.github.io/inkline/" target="_blank" rel="noopener noreferrer">Live app ↗</a><a href="https://github.com/lorendw7/inkline" target="_blank" rel="noopener noreferrer">Source code ↗</a><a href="https://github.com/lorendw7/inkline/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture notes ↗</a></div>
-</section>
-
-<section class="case-study" id="lingograph-agent" aria-labelledby="lingograph-title">
-<div class="case-heading"><span class="eyebrow">07 / AI AGENT</span><h2 id="lingograph-title">LingoGraph Agent</h2><p>A language-learning agent from a course, then measured, fixed, and turned into a small service. I set the direction and the order; an AI coding assistant wrote the code.</p></div>
-<div class="case-facts">
-<article><span class="small-label">FROM THE COURSE</span><p>The LangGraph loop, the word and translation tools, and the word-list notebook come from Jodie Burchell's JetBrains course. A model decides which tool to call next; words come from lists graded by word frequency.</p></article>
-<article><span class="small-label">WHAT WAS ADDED</span><p>An evaluation of 20 requests × 3 runs, then fixes for what it found: tool errors go back to the model, a 12-step limit, temperature 0, and a word-list filter. Fully correct runs rose from 50/60 to 60/60. Later additions: a switch between local Ollama and Gemini, a FastAPI service with a small React page, a Docker image, 75 unit tests on GitHub Actions, and a private Cloud Run deployment. An AI coding assistant wrote this code; I decided what to build and in what order.</p></article>
-<article><span class="small-label">MEASURED LIMITS</span><p>Local <code>qwen3:8b</code> and Gemini were equally accurate (60/60 each); the local model was about twice as fast. By an LLM's labels, about 6% of beginner words are still unusable, and difficulty comes only from frequency. I checked the 40 accepted translations by hand, but not the word labels. The Anki tools over MCP are not tested yet.</p></article>
-</div>
-<div class="case-links"><a href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">Repository ↗</a><a href="https://github.com/lorendw7/LingoGraph-Agent/blob/main/eval/RESULTS.md" target="_blank" rel="noopener noreferrer">Evaluation results ↗</a><a href="https://github.com/lorendw7/LingoGraph-Agent/blob/main/docs/DEPLOY.md" target="_blank" rel="noopener noreferrer">Service &amp; deployment ↗</a></div>
 </section>
 <p class="case-return"><a class="button primary" href="index.html#projects" id="return-bottom"><span>Back to portfolio</span> ↗</a></p>
 </main>

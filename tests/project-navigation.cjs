@@ -4,7 +4,6 @@ const assert = require('node:assert/strict');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
 const destinations = {
   inkline: 'https://lorendw7.github.io/inkline/',
-  'starry-eyes': 'https://starry-eyes.vercel.app/',
   balloonshooter: 'https://lorendw7.github.io/BalloonBarrage/en/'
 };
 
@@ -22,8 +21,8 @@ const destinations = {
       await page.locator('[data-filter=live]').click();
       assert.equal(new URL(page.url()).searchParams.get('filter'), 'live');
       assert.deepEqual(await page.locator('.project-card:visible').evaluateAll(cards => cards.map(card => card.id)), Object.keys(destinations));
-      assert.equal(await page.locator('#project-count').innerText(), 'Showing 3 of 13 projects');
-      assert.match(await page.locator('#more-projects summary').innerText(), /Hide additional projects \(2\)/);
+      assert.equal(await page.locator('#project-count').innerText(), 'Showing 2 of 12 projects');
+      assert.match(await page.locator('#more-projects summary').innerText(), /Hide additional projects \(1\)/);
       for (const [id,url] of Object.entries(destinations)) {
         const preview = page.locator(`#${id} .website-preview img`);
         await preview.scrollIntoViewIfNeeded();
@@ -44,11 +43,11 @@ const destinations = {
         }
       }
       await page.reload({waitUntil:'domcontentloaded'});
-      assert.equal(await page.locator('.project-card:visible').count(), 3);
+      assert.equal(await page.locator('.project-card:visible').count(), 2);
       await page.locator('[data-filter=systems]').click();
       await page.goBack({waitUntil:'domcontentloaded'});
       await page.waitForFunction(() => document.querySelector('[data-filter=live]').getAttribute('aria-pressed') === 'true');
-      assert.equal(await page.locator('.project-card:visible').count(), 3);
+      assert.equal(await page.locator('.project-card:visible').count(), 2);
       await page.goto(`${base}?filter=live#life-preference`, {waitUntil:'domcontentloaded'});
       assert.equal(await page.locator('#life-preference').isVisible(), true);
       assert.equal(new URL(page.url()).searchParams.has('filter'), false);
@@ -106,20 +105,20 @@ const destinations = {
       page.on('pageerror', error => errors.push(error.message));
       await page.addInitScript(() => addEventListener('pagereveal', event => { window.transitionObserved = Boolean(event.viewTransition); }));
       await page.goto(base, {waitUntil:'domcontentloaded'});
-      await page.locator('#patientflow a[href*="project-notes.html"]').click();
+      await page.locator('#gitlet .project-actions a[href*="project-notes.html"]').click();
       await page.waitForFunction(() => typeof window.transitionObserved === 'boolean');
       const observed = await page.evaluate(() => window.transitionObserved);
       if (motion === 'reduce') assert.equal(observed, false, 'Reduced motion disables the cross-document animation');
       console.log(`Page navigation with ${motion}: native transition ${observed ? 'observed' : 'disabled or unsupported'}`);
       await page.goBack({waitUntil:'domcontentloaded'});
-      assert.equal(await page.locator('#patientflow').isVisible(), true);
+      assert.equal(await page.locator('#gitlet').isVisible(), true);
       await page.close();
     }
 
     const noJS = await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:844}});
     await noJS.goto(base, {waitUntil:'load'});
     await noJS.locator('#more-projects summary').click();
-    assert.equal(await noJS.locator('.live-cta:visible').count(), 3);
+    assert.equal(await noJS.locator('.live-cta:visible').count(), 2);
     assert.equal(await noJS.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await noJS.locator('#inkline a[href*="project-notes.html"]').click();
     assert.equal(new URL(noJS.url()).hash, '#inkline');

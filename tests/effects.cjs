@@ -30,13 +30,13 @@ async function stirWater(page, heading) {
       });
       await page.goto(new URL(path, base).href, {waitUntil:'networkidle'});
       await page.evaluate(() => document.fonts.ready);
-      const surface = page.locator('#patientflow');
+      const surface = page.locator('#inkline');
       const heading = surface.locator('h2, h3').first();
       await heading.scrollIntoViewIfNeeded();
       await page.waitForTimeout(750);
       await heading.hover();
       await page.waitForFunction(() => document.querySelector('.pointer-aura').classList.contains('is-visible')
-        && document.querySelector('#patientflow').classList.contains('is-pointer-lit'));
+        && document.querySelector('#inkline').classList.contains('is-pointer-lit'));
       assert.equal(await page.locator('.pointer-aura').count(), 1);
       assert.equal(await surface.evaluate(element => element.classList.contains('is-pointer-lit')), true);
       assert.equal(await page.locator('.pointer-aura, .surface-light, .image-sheen').evaluateAll(elements =>

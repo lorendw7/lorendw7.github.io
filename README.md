@@ -11,7 +11,7 @@ The site uses plain HTML, CSS, and JavaScript. It has no build step, application
 | File or folder | Purpose |
 | --- | --- |
 | `index.html` | Introduction, research, projects, current work, experience, and contact |
-| `project-notes.html` | Implementation details and limits for the six featured projects and LingoGraph Agent |
+| `project-notes.html` | Implementation details, who wrote which parts, and limits for seven projects |
 | `shanhai.css` | The single shared design, including mobile, print, and motion styles |
 | `main.js` | Homepage navigation, project search and filters, and browser history |
 | `navigation.js` | Links between pages and the reading progress line |
@@ -67,18 +67,23 @@ The checks cover desktop and mobile layouts, filters, history, section links, ke
 
 ## Content
 
+The site follows the same facts as the resume. Check every claim before publishing.
+
 - Separate working features from plans, prototypes, and unmeasured results.
-- As of December 10, 2026, Kyudai LLM Context Bridge has a Go API foundation, Bearer authentication, in-memory session creation, retrieval, and listing, a model allowlist, a turn state machine with replay checks, atomic admission of concurrent turns, and a bounded executor that switches A → B → A with synthetic models in memory, and generation deadlines, cancellation, and refusal of late answers (lessons L1–L3 and L4-1 to L4-6). History assembly after a switch back (L4-7, next), turns over HTTP, real model adapters, memory, persistence, the CLI, and research evaluation remain planned; the research UI comes after CLI and API verification. Its website uses synthetic examples.
-- As of November 28, 2026, Cadence supports in-memory task input, validation, completion, deletion, undo, and title copying. Local saving and the full planner remain planned; an Android self-use edition comes first, developed on Windows.
-- As of November 30, 2026, Pylox is in the design stage: its language draft, architecture, lesson plan, and project website exist, but no lexer, parser, interpreter, or tests exist yet. Describe it as a design, not a runnable language.
-- As of November 30, 2026, BalloonBarrage has a published v0.1.0-demo.17 pre-release (Windows; the macOS build is untested on a real Mac).
-- PatientFlow Cloud was built by following a video tutorial, with no features of the user's own (its README, 2026-12-01). Keep that visible, and do not claim authorization or real AWS deployment: billing is a stub, analytics only logs, the JWT role is unused, and the CDK stack has run only on LocalStack.
-- First Agent and Knowledge Graph Generator are small beginner AI projects; describe them at that scale. LingoGraph Agent follows a JetBrains course and is finished (the user closed it on 2026-12-05). As of that date the user added an evaluation (fully correct agent runs 50/60 → 60/60 after fixes), an Ollama/Gemini switch, a FastAPI service with a React page, Docker, 75 unit tests in CI, and a private Cloud Run deployment. Keep the course origin visible, and say that the Anki/MCP tools are untested and that the word labels were judged only by an LLM (Claude). The user checked the 40 accepted translations by hand on 2026-12-05 and agreed with all of them.
-- Keep introductions brief, project descriptions factual, and contact language open to exchanging ideas.
-- The CANDAR 2026 / WANC paper received the WANC Best Paper Award after it was presented at the symposium; proceedings are forthcoming.
-- Kyushu University's Robert T. Huang Entrepreneurship Center (QREC) selected Cadence for Idea Challenge 2nd on December 7, 2026, after the screening on December 6. Present it as a program selection with a planned user study, not as a prize, a university app, or a release. Do not publish the grant amount, the adviser's name, or program emails. QREC requires every page or post about the project to include "This project is supported by the Kyushu University Fund." and "Endorsed by the Robert T. Huang Entrepreneurship Center of Kyushu University (QREC)" (wording updated by the QREC office on December 8, 2026); keep both wherever the selection appears, and send the page link to the QREC office.
-- The embodied-learning paper (co-first author) was resubmitted to a conference in October 2026 and is under review; present it as under review, not accepted, and do not link its private repositories. The earlier CoRL workshop version was rejected and stays off the site.
-- Gitlet source is not public. Keep its implementation notes available.
+- Say who wrote what on every project: the user's own code, a course, book, or tutorial, or an AI coding assistant.
+- The featured projects match the English resume: Inkline and Gitlet (the user's own code) and LingoGraph Agent (course-based; an AI coding assistant wrote the extensions while the user set the plan). Procmon and the tutorial projects stay under "More projects".
+- Kyudai LLM Context Bridge, as of December 10, 2026 (lessons L1–L3 and L4-1 to L4-6): Bearer authentication, owner-scoped in-memory sessions, a model allowlist, a turn state machine with replay checks, atomic admission of concurrent turns, a bounded executor, and generation deadlines with cancellation. A → B → A works only with test models. The user writes the core feature code; an AI assistant writes most of the tests, the docs, and the project website. Do not say it works with real models, saves tokens, or is an agent.
+- LingoGraph Agent: the agent loop, tools, and word-list notebook come from a JetBrains course. An AI coding assistant wrote the evaluation (fully correct runs 50/60 → 60/60 after fixes), the Ollama/Gemini switch, the FastAPI service, Docker, CI, and the private Cloud Run deployment; the user chose what to build and in what order and checked the 40 accepted translations by hand. The word labels were judged only by an LLM, and the Anki/MCP tools are untested.
+- Procmon is a fill-in exercise: an AI assistant gave the skeleton, and the user wrote the procfs reading, field parsing, and CPU formula.
+- Gitlet: the course gave the spec and an empty skeleton; the user wrote all command logic without AI. Merge has known bugs. The source stays private under the course's rules.
+- PatientFlow Cloud, Life Preference, Agent Skills Manager, and First Agent were built by following a tutorial or course. Keep that visible. PatientFlow's billing is a stub, analytics only logs, the JWT role is unused, and the CDK stack has run only on LocalStack.
+- Cadence, as of December 9, 2026: in-memory task input, validation, title editing, completion, deletion, undo, and title copying. A Web edition comes first, then saving on a server. The user set the rules and wrote the task model and saving logic; an AI coding assistant wrote the rest and the tests.
+- Handloop: the repository is public; there are no results yet. Publish numbers only after they exist.
+- BalloonBarrage has a published Windows demo pre-release (v0.1.0-demo.17); the macOS build is untested on a real Mac.
+- GADE UNION: never name its projects, clients, or colleagues. The robot-learning paper from that work is mentioned only as "co-first author, under review", without its title.
+- The CANDAR 2026 / WANC paper received the WANC Best Paper Award after it was presented; proceedings are forthcoming.
+- QREC selected Cadence for Idea Challenge 2nd in December 2026. Present it as a program selection that supports a planned user study, not as a prize, a university app, or a release, and publish no program details beyond that. Wherever the selection appears, keep both required lines: "This project is supported by the Kyushu University Fund." and "Endorsed by the Robert T. Huang Entrepreneurship Center of Kyushu University (QREC)".
+- Languages: Chinese (native), English (TOEFL iBT 83), Japanese (elementary, N5–N4 level).
 - Contact is through GitHub. CVs are available on request; private contact details and resume files are not published.
 
 Asset sources and licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

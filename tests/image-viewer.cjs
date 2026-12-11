@@ -81,7 +81,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8765/';
     const notes = await browser.newPage({reducedMotion:'reduce'});
     notes.on('pageerror', error => errors.push(error.message));
     await notes.goto(new URL('project-notes.html', base).href);
-    await notes.locator('#inkline').scrollIntoViewIfNeeded();
+    await notes.locator('#agent-skills').scrollIntoViewIfNeeded();
     await notes.getByRole('button', {name:'Back to top'}).click();
     await notes.waitForFunction(() => scrollY === 0);
     assert.equal(await notes.evaluate(() => document.activeElement === document.querySelector('main h1')), true);
