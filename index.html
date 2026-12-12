@@ -118,7 +118,7 @@
 <ul class="project-shortcuts" aria-label="Featured projects">
 <li><a href="#inkline">01 Inkline</a></li>
 <li><a href="#gitlet">02 Gitlet</a></li>
-<li><a href="#lingograph-agent">03 LingoGraph Agent</a></li>
+<li><a href="#handloop">03 Handloop</a></li>
 </ul>
 </details>
 <div class="project-search" hidden>
@@ -136,7 +136,7 @@
 <button type="button" data-filter="ai" aria-pressed="false">AI Applications</button>
 <button type="button" data-filter="creative" aria-pressed="false">Creative</button>
 </div>
-<p id="project-count" aria-live="polite">Showing 3 of 12 projects</p>
+<p id="project-count" aria-live="polite">Showing 3 of 13 projects</p>
 <div id="project-empty" class="project-empty" hidden>
 <p>No projects found. Try a different keyword or browse all projects.</p>
 <button type="button" id="reset-project-search" class="button secondary">Show all projects</button>
@@ -161,50 +161,57 @@
 <div class="tags"><span>Java</span><span>Data structures</span><span>File persistence</span></div></div>
 <div class="project-actions"><a class="project-demo" href="project-notes.html#gitlet"><span>Implementation notes ↗</span></a></div>
 </article>
-<article class="project-card project-row ai-card" data-category="ai" id="lingograph-agent">
-<div class="project-heading"><div class="project-top"><span>03 / AI AGENT</span><span class="source-badge">Course-based · AI-assisted</span></div>
-<h3><a class="project-link" href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">LingoGraph Agent</a></h3></div>
-<div class="project-summary"><p>A language-learning agent from a JetBrains course, then measured and extended. I set the plan (measure, fix, measure again, deploy); an AI coding assistant wrote the code. After the fixes, fully correct runs in an automated evaluation rose from 50/60 to 60/60. It runs as a FastAPI service in Docker, with tests on GitHub Actions.</p>
-<div class="tags"><span>LangGraph</span><span>FastAPI</span><span>Evaluation</span></div></div>
-<div class="project-actions"><a class="project-demo" href="project-notes.html#lingograph-agent"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+<article class="project-card project-row ai-card" data-category="ai" id="handloop">
+<div class="project-heading"><div class="project-top"><span>03 / CODING AGENT</span><span class="source-badge">Hand-written loop · 2026</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/handloop" target="_blank" rel="noopener noreferrer">Handloop</a></h3></div>
+<div class="project-summary"><p>A bug-fixing coding agent whose loop I wrote by hand in Python, without an agent framework, and measured on 30 tasks with hidden tests against the same agent built with LangGraph (qwen3:8b, 3 runs per task). Both fixed 40%. A finish check that refuses "done" until the tests pass after the last edit raised it to 57%; turning on the model's thinking as well reached 66%, at about ten times the time per run. An AI coding assistant wrote the tools, the tasks, the scorer, and the baseline.</p>
+<div class="tags"><span>Python</span><span>Ollama</span><span>Agent evaluation</span></div></div>
+<div class="project-actions"><a class="project-demo" href="https://github.com/lorendw7/handloop" target="_blank" rel="noopener noreferrer"><span>Results &amp; source ↗</span></a></div>
 </article>
 </div>
 <details class="more-projects" id="more-projects">
-<summary><span>More projects (9)</span><span aria-hidden="true">＋</span></summary>
+<summary><span>More projects (10)</span><span aria-hidden="true">＋</span></summary>
 <div class="project-grid archive-grid">
+<article class="project-card ai-card" data-category="ai" id="lingograph-agent">
+<div class="project-top"><span>04 / AI AGENT</span><span>Course-based · AI-assisted</span></div>
+<h3><a class="project-link" href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">LingoGraph Agent</a></h3>
+<p>A language-learning agent from a JetBrains course, then measured and extended. I set the plan (measure, fix, measure again, deploy); an AI coding assistant wrote the code. After the fixes, fully correct runs in an automated evaluation rose from 50/60 to 60/60.</p>
+<div class="tags"><span>LangGraph</span><span>FastAPI</span><span>Evaluation</span></div>
+<div class="project-actions"><a class="project-demo" href="project-notes.html#lingograph-agent"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/LingoGraph-Agent" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+</article>
 <article class="project-card systems-card" data-category="systems" id="procmon">
-<div class="project-top"><span>04 / LINUX SYSTEMS</span><span>Fill-in exercise</span></div>
+<div class="project-top"><span>05 / LINUX SYSTEMS</span><span>Fill-in exercise</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/Procmon" target="_blank" rel="noopener noreferrer">Procmon</a></h3>
 <p>A small <code>top</code>-like process monitor in C. An AI assistant gave me the skeleton (options, main loop, printing); I wrote the parts that read <code>/proc</code>, parse the fields, and calculate CPU usage.</p>
 <div class="tags"><span>C</span><span>Linux / procfs</span><span>POSIX</span></div>
 <div class="project-actions"><a class="project-demo" href="project-notes.html#procmon"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/Procmon" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
 </article>
 <article class="project-card ai-card" data-category="ai" id="llm-forge">
-<div class="project-top"><span>05 / LANGUAGE MODEL</span><span>Book-based</span></div>
+<div class="project-top"><span>06 / LANGUAGE MODEL</span><span>Book-based</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/LLM-Forge" target="_blank" rel="noopener noreferrer">LLM Forge</a></h3>
 <p>A GPT-style model built in PyTorch while working through the book Build a Large Language Model (From Scratch): data pipeline, attention, pretraining, and fine-tuning.</p>
 <div class="tags"><span>Python</span><span>PyTorch</span><span>Transformer</span></div>
 </article>
 <article class="project-card ai-card" data-category="ai" id="first-agent">
-<div class="project-top"><span>06 / RETRIEVAL</span><span>Tutorial project</span></div>
+<div class="project-top"><span>07 / RETRIEVAL</span><span>Tutorial project</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/First_Agent" target="_blank" rel="noopener noreferrer">First Agent</a></h3>
 <p>A beginner local RAG program, built by following a tutorial: restaurant reviews are embedded with Ollama and stored in Chroma, and the five closest reviews go to Gemma 3 to answer a question.</p>
 <div class="tags"><span>LangChain</span><span>Ollama</span><span>Chroma</span></div>
 </article>
 <article class="project-card ai-card" data-category="ai" id="knowledge-graph-generator">
-<div class="project-top"><span>07 / KNOWLEDGE GRAPHS</span><span>↗</span></div>
+<div class="project-top"><span>08 / KNOWLEDGE GRAPHS</span><span>↗</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/Knowledge-Graph-Generator" target="_blank" rel="noopener noreferrer">Knowledge Graph Generator</a></h3>
 <p>Turns text into an interactive knowledge graph with GPT-4o and LangChain's graph transformer, with optional node-type limits and a Streamlit page.</p>
 <div class="tags"><span>Python</span><span>LangChain</span><span>Streamlit</span></div>
 </article>
 <article class="project-card ai-card" data-category="ai" id="goat-notes">
-<div class="project-top"><span>08 / AI APPLICATION</span><span>↗</span></div>
+<div class="project-top"><span>09 / AI APPLICATION</span><span>↗</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/Goat-Notes" target="_blank" rel="noopener noreferrer">Goat Notes</a></h3>
 <p>Save notes to your account, then ask questions about them with DeepSeek. Answers draw on the notes you've written.</p>
 <div class="tags"><span>Next.js</span><span>Supabase</span><span>DeepSeek</span></div>
 </article>
 <article class="project-card creative-card" data-category="creative" data-live id="balloonshooter">
-<div class="project-top"><span>09 / GAME DEVELOPMENT</span><span>IN DEVELOPMENT</span></div>
+<div class="project-top"><span>10 / GAME DEVELOPMENT</span><span>IN DEVELOPMENT</span></div>
 <h3><a class="project-link" href="https://lorendw7.github.io/BalloonBarrage/en/" target="_blank" rel="noopener noreferrer" aria-label="BalloonBarrage project website (opens in a new tab)">BalloonShooter / BalloonBarrage</a></h3>
 <p>A Unity / C# music-and-paint shooter: pop balloons to the beat and paint the studio. A Windows demo build is published as a pre-release; an explorable music town is still being planned.</p>
 <div class="tags"><span>Unity</span><span>C#</span><span>Input System</span></div>
@@ -216,21 +223,21 @@
 <div class="project-actions"><a class="project-demo live-cta" href="https://lorendw7.github.io/BalloonBarrage/en/" target="_blank" rel="noopener noreferrer" aria-label="Visit the BalloonBarrage project website (opens in a new tab)"><span>Visit project website</span><span class="link-arrow" aria-hidden="true">↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/BalloonBarrage" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
 </article>
 <article class="project-card systems-card" data-category="systems" id="patientflow">
-<div class="project-top"><span>10 / BACKEND &amp; MICROSERVICES</span><span>Tutorial project</span></div>
+<div class="project-top"><span>11 / BACKEND &amp; MICROSERVICES</span><span>Tutorial project</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">PatientFlow Cloud</a></h3>
 <p>A healthcare backend built by following a video tutorial, to learn how an authenticated gateway, gRPC calls, and Kafka events connect services. Billing is a stub, and the AWS stack has run only on LocalStack.</p>
 <div class="tags"><span>Java</span><span>Spring Boot</span><span>gRPC / Kafka</span></div>
 <div class="project-actions"><a class="project-demo" href="project-notes.html#patientflow"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/PatientFlow-Cloud" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
 </article>
 <article class="project-card systems-card" data-category="systems" id="life-preference">
-<div class="project-top"><span>11 / BACKEND APPLICATION</span><span>Course project</span></div>
+<div class="project-top"><span>12 / BACKEND APPLICATION</span><span>Course project</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/Life-Preference" target="_blank" rel="noopener noreferrer">Life Preference</a></h3>
 <p>A merchant-review app built by following the Heima Dianping course, to learn Redis caching, shared login sessions, and asynchronous coupon orders.</p>
 <div class="tags"><span>Spring Boot</span><span>Redis</span><span>MySQL</span></div>
 <div class="project-actions"><a class="project-demo" href="project-notes.html#life-preference"><span>Implementation notes ↗</span></a><a class="project-demo secondary" href="https://github.com/lorendw7/Life-Preference" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
 </article>
 <article class="project-card apps-card" data-category="apps" id="agent-skills">
-<div class="project-top"><span>12 / FULL-STACK APPLICATION</span><span>Tutorial project</span></div>
+<div class="project-top"><span>13 / FULL-STACK APPLICATION</span><span>Tutorial project</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/Agent-Skills-Manager" target="_blank" rel="noopener noreferrer">Agent Skills Manager</a></h3>
 <p>A place to write and share Markdown agent skills, built by following a tutorial: a dashboard for editing and a public gallery.</p>
 <div class="tags"><span>Next.js</span><span>Prisma</span><span>PostgreSQL</span></div>
@@ -290,18 +297,6 @@
 </div>
 <div class="learning-log__footer"><span><span class="terminal-prompt" aria-hidden="true">$</span> read · experiment · understand<span class="terminal-cursor" aria-hidden="true"></span></span><span class="learning-log__footer-note">ONE QUESTION AT A TIME</span></div>
 </aside>
-<details class="workbench-more">
-<summary>Also in progress <span>Handloop</span></summary>
-<div class="now-grid now-grid--secondary">
-<article class="now-card now-card--science" id="handloop">
-<div class="now-card__top"><span>03 / AI AGENTS</span><span class="status-pill">IN PROGRESS</span></div>
-<h3><a href="https://github.com/lorendw7/handloop" target="_blank" rel="noopener noreferrer">Handloop</a></h3>
-<p>A bug-fixing coding agent whose loop I am writing by hand in Python, without an agent framework, measured against the same agent built with LangGraph. No Handloop results yet.</p>
-<div class="now-card__facts"><span><b>Built</b> 30 bug-fixing tasks with hidden tests, a scorer, and the LangGraph baseline (an AI coding assistant wrote these)</span><span><b>Next</b> Finishing the hand-written loop, then comparing it with the baseline</span></div>
-<div class="project-actions"><a class="project-demo" href="https://github.com/lorendw7/handloop" target="_blank" rel="noopener noreferrer">Source &amp; plan ↗</a></div>
-</article>
-</div>
-</details>
 </section>
 
 

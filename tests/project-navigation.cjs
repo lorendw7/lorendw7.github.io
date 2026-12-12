@@ -21,7 +21,7 @@ const destinations = {
       await page.locator('[data-filter=live]').click();
       assert.equal(new URL(page.url()).searchParams.get('filter'), 'live');
       assert.deepEqual(await page.locator('.project-card:visible').evaluateAll(cards => cards.map(card => card.id)), Object.keys(destinations));
-      assert.equal(await page.locator('#project-count').innerText(), 'Showing 2 of 12 projects');
+      assert.equal(await page.locator('#project-count').innerText(), 'Showing 2 of 13 projects');
       assert.match(await page.locator('#more-projects summary').innerText(), /Hide additional projects \(1\)/);
       for (const [id,url] of Object.entries(destinations)) {
         const preview = page.locator(`#${id} .website-preview img`);

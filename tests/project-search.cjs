@@ -49,7 +49,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8765/';
       await page.locator('#reset-project-search').click();
       assert.equal(await input.inputValue(), '');
       assert.equal(await page.locator('[data-filter=all]').getAttribute('aria-pressed'), 'true');
-      assert.equal(await page.locator('.project-card:visible').count(), 12, 'Returning to Procmon opened the archive, and resetting keeps it open');
+      assert.equal(await page.locator('.project-card:visible').count(), 13, 'Returning to Procmon opened the archive, and resetting keeps it open');
 
       await page.goto(`${base}?filter=apps&q=inkline#gitlet`);
       assert.equal(await page.locator('#gitlet').isVisible(), true, 'An explicit project link takes precedence over incompatible search');
@@ -64,7 +64,7 @@ const base = process.argv[2] || 'http://127.0.0.1:8765/';
     assert.equal(await noJS.locator('.project-search').isVisible(), false);
     assert.equal(await noJS.locator('#project-empty').isVisible(), false);
     await noJS.locator('#more-projects summary').click();
-    assert.equal(await noJS.locator('.project-card:visible').count(), 12);
+    assert.equal(await noJS.locator('.project-card:visible').count(), 13);
     await noJS.close();
     assert.deepEqual(errors, []);
     console.log('Search degrades cleanly without JavaScript; no script errors.');

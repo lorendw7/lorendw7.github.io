@@ -2,7 +2,7 @@
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict');
 const base = process.argv[2] || 'http://127.0.0.1:8765/';
-const expected = ['Inkline', 'Gitlet', 'LingoGraph Agent'];
+const expected = ['Inkline', 'Gitlet', 'Handloop'];
 
 (async () => {
   const browser = await chromium.launch({headless:true, channel:process.env.PLAYWRIGHT_CHANNEL || undefined});
@@ -36,7 +36,7 @@ const expected = ['Inkline', 'Gitlet', 'LingoGraph Agent'];
       await page.locator('#more-projects summary').click();
       await page.locator('[data-filter=creative]').click();
       assert.equal(await page.locator('#more-projects').evaluate(el => el.open), false, 'Selecting the current filter must preserve collapse state');
-      assert.equal(await page.locator('#project-count').innerText(), 'Showing 0 of 12 projects');
+      assert.equal(await page.locator('#project-count').innerText(), 'Showing 0 of 13 projects');
       await page.locator('[data-filter=systems]').click();
       assert.equal(await page.locator('.project-card:visible').count(), 4);
       assert.match(await page.locator('#more-projects summary').innerText(), /\(3\)/);
@@ -118,7 +118,7 @@ const expected = ['Inkline', 'Gitlet', 'LingoGraph Agent'];
     assert.equal(await noJS.locator('.filters').isVisible(), false);
     assert.equal(await noJS.locator('#menu').isVisible(), false);
     await noJS.locator('#more-projects summary').click();
-    assert.equal(await noJS.locator('.project-card:visible').count(), 12);
+    assert.equal(await noJS.locator('.project-card:visible').count(), 13);
     assert.equal(await noJS.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await noJS.close();
     assert.deepEqual(errors, []);
