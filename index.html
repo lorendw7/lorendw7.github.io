@@ -157,14 +157,14 @@
 <article class="project-card project-row systems-card" data-category="systems" id="gitlet">
 <div class="project-heading"><div class="project-top"><span>02 / VERSION CONTROL</span><span class="source-badge">Self-study · 2025</span></div>
 <h3><a class="project-link" href="project-notes.html#gitlet">Gitlet</a></h3></div>
-<div class="project-summary"><p>A small Git in Java, built while studying UC Berkeley's CS61B: content-addressed snapshots, staging, branches, and three-way merge. The course gave the spec and an empty skeleton; I wrote all the command logic, about 2,000 lines, without AI. Merge still has known bugs, and the source stays private under the course's rules.</p>
+<div class="project-summary"><p>A small Git in Java, built while studying UC Berkeley's CS61B: content-addressed snapshots, staging, branches, and three-way merge. The course gave the spec and an empty skeleton; I wrote all the command logic, about 2,000 lines, without AI, including push, fetch, and pull to another repository. It got full marks on the course tests; merge still has known bugs in cases those tests do not cover. The source stays private under the course's rules.</p>
 <div class="tags"><span>Java</span><span>Data structures</span><span>File persistence</span></div></div>
 <div class="project-actions"><a class="project-demo" href="project-notes.html#gitlet"><span>Implementation notes ↗</span></a></div>
 </article>
 <article class="project-card project-row ai-card" data-category="ai" id="handloop">
 <div class="project-heading"><div class="project-top"><span>03 / CODING AGENT</span><span class="source-badge">Hand-written loop · 2026</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/handloop" target="_blank" rel="noopener noreferrer">Handloop</a></h3></div>
-<div class="project-summary"><p>A bug-fixing coding agent whose loop I wrote by hand in Python, without an agent framework, and measured on 30 tasks with hidden tests against the same agent built with LangGraph (qwen3:8b, 3 runs per task). With the model's thinking off, both fixed 40%. A finish check that refuses "done" until the tests pass after the last edit raised it to 57%, at about twice the time per run; thinking alone reached 63%, at about 18 times; both together, 66%. An AI coding assistant wrote the tools, the tasks, the scorer, and the baseline.</p>
+<div class="project-summary"><p>A bug-fixing coding agent whose loop I wrote by hand in Python, without an agent framework, and measured on 30 tasks with hidden tests (qwen3:8b, 3 runs per task). With the model's thinking off, the bare loop fixed 40%. Adding its features one at a time, only one helped: a finish check that refuses "done" until the tests pass after the last edit raised it to 57%, at about twice the time per run, and runs that never ran the tests fell from 84 to 4. Thinking alone reached 63%, at about 18 times the time; both together, 66%. An AI coding assistant wrote the tools, the tasks, and the scorer.</p>
 <div class="tags"><span>Python</span><span>Ollama</span><span>Agent evaluation</span></div></div>
 <div class="project-actions"><a class="project-demo" href="https://github.com/lorendw7/handloop" target="_blank" rel="noopener noreferrer"><span>Results &amp; source ↗</span></a></div>
 </article>
@@ -310,7 +310,7 @@
 </div>
 <ol class="experience-list" aria-label="Work and education timeline">
 <li>
-<div class="experience-date">CURRENT<span>Research</span></div>
+<div class="experience-date">NOV 2026 — NOW<span>Research</span></div>
 <div class="experience-entry">
 <h3>Research Assistant</h3>
 <p class="experience-place">Kyushu University · Ono Laboratory</p>
@@ -363,15 +363,15 @@
 <section class="skills-section" aria-label="Technical skills">
 <div>
 <span class=small-label>LANGUAGES</span>
-<ul class="skill-list"><li>Python</li><li><a href="#context-bridge">Go<span aria-hidden="true"> ↑</span></a></li><li><a href="#gitlet">Java<span aria-hidden="true"> ↑</span></a></li><li>C/C++</li><li>JavaScript</li><li>TypeScript</li></ul>
+<ul class="skill-list"><li>Python</li><li><a href="#context-bridge">Go<span aria-hidden="true"> ↑</span></a></li><li><a href="#gitlet">Java<span aria-hidden="true"> ↑</span></a></li><li>C/C++</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>Shell</li></ul>
 </div>
 <div>
-<span class=small-label>MODELS &amp; EXPERIMENTS</span>
-<ul class="skill-list"><li>PyTorch</li><li>NumPy</li><li>Pandas</li><li>scikit-learn</li></ul>
+<span class=small-label>AGENTS &amp; EVALUATION</span>
+<ul class="skill-list"><li><a href="#handloop">Agent loops &amp; tool calling<span aria-hidden="true"> ↑</span></a></li><li>Agent &amp; LLM evaluation</li><li>LLM-as-judge</li><li>PyTorch</li></ul>
 </div>
 <div>
-<span class=small-label>APPLICATIONS &amp; SYSTEMS</span>
-<ul class="skill-list"><li>Spring Boot</li><li><a href="#inkline">React<span aria-hidden="true"> ↑</span></a></li><li>Vue</li><li>Redis</li><li>Docker</li><li><a href="#procmon">Linux<span aria-hidden="true"> ↑</span></a></li></ul>
+<span class=small-label>BACKEND &amp; TOOLS</span>
+<ul class="skill-list"><li><a href="#context-bridge">Go concurrency<span aria-hidden="true"> ↑</span></a></li><li><a href="#procmon">Linux<span aria-hidden="true"> ↑</span></a></li><li>Docker</li><li>Git</li><li><a href="#inkline">React<span aria-hidden="true"> ↑</span></a></li></ul>
 </div>
 </section>
 <section class="contact-section" id="contact">

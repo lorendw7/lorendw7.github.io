@@ -54,7 +54,7 @@
 <div class="case-facts">
 <article><span class="small-label">SNAPSHOTS &amp; STORAGE</span><p>Blobs hold file contents; commits map file names to blob IDs and store parent references. Serialized objects are persisted under SHA-1 IDs, with separate addition and removal staging areas.</p></article>
 <article><span class="small-label">GRAPHS &amp; STATE</span><p>Branch references locate commits. Graph traversal collects common ancestors; snapshot comparisons identify changes and produce conflict markers. Push, fetch, and pull work with another local repository directory, not Git network protocols. The course gave the specification and an empty skeleton; I wrote all the command logic, about 2,000 lines, without AI.</p></article>
-<article><span class="small-label">CHECKS &amp; LIMITS</span><p>The local source was compiled in an isolated directory to check basic commit and branch flows. Branch-reference updates during merging and fast-forward behavior still have known bugs. The source stays private under the course's rules.</p></article>
+<article><span class="small-label">CHECKS &amp; LIMITS</span><p>The local source was compiled in an isolated directory to check basic commit and branch flows. It got full marks on the course tests. Branch-reference updates during merging and fast-forward behavior still have known bugs, in cases those tests do not cover. The source stays private under the course's rules.</p></article>
 </div>
 </section>
 
