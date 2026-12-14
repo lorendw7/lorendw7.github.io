@@ -122,7 +122,7 @@ async function checkScene(page, portrait) {
     assert.equal(await noJS.locator('#site-welcome[open]').count(),0);
     assert.equal(await noJS.locator('#hero-title').isVisible(),true);
     assert.equal(await noJS.locator('#navigation').isVisible(),true);
-    assert.equal(await noJS.locator('#research .publication').isVisible(),true);
+    assert.equal(await noJS.locator('#research .publication').first().isVisible(),true);
     assert.equal(await noJS.evaluate(() => document.documentElement.scrollWidth > innerWidth),false);
     await noJS.close();
     assert.deepEqual(errors,[]);

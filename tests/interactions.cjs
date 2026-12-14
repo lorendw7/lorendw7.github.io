@@ -104,7 +104,7 @@ const expected = ['Inkline', 'Gitlet', 'Handloop'];
       assert.equal(await page.locator('html').getAttribute('data-design'), 'ink');
       assert.equal(new URL(page.url()).searchParams.has('design'), false);
       assert.equal(new URL(page.url()).searchParams.get('ref'), 'bookmark');
-      assert.equal(await page.locator('.project-card:visible').count(), 5);
+      assert.equal(await page.locator('.project-card:visible').count(), 6);
       if (await page.locator('.project-index:not([open])').count()) await page.locator('.project-index > summary').click();
       await page.locator('.project-shortcuts a[href="#gitlet"]').click();
       assert.equal(new URL(page.url()).searchParams.has('design'), false);
