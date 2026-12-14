@@ -79,7 +79,7 @@
 <article class="publication">
 <div class="publication-meta">
 <span class="badge accepted">Best Paper Award · Received</span>
-<span>CANDAR 2026 / WANC</span>
+<span>CANDAR 2026 / WANC · Short paper</span>
 <span class="pub-year">2026</span>
 </div>
 <div class="publication-body">
@@ -175,7 +175,7 @@
 <article class="project-card apps-card project-spotlight" data-category="apps" data-live id="inkline">
 <div class="project-top"><span>01 / SHIPPED WEB APPLICATION</span><span class="live-badge">Live website</span></div>
 <h3><a class="project-link" href="https://lorendw7.github.io/inkline/" target="_blank" rel="noopener noreferrer" aria-label="Inkline live app (opens in a new tab)">Inkline</a></h3>
-<p>Open a PDF, add your signature, and download the result without uploading your file. I designed and built it myself. Rotated and encrypted PDFs are not supported.</p>
+<p>Open a PDF, add your signature, and download the result without uploading your file. I designed it and directed the build; an AI coding assistant wrote most of the code. Rotated and encrypted PDFs are not supported.</p>
 <div class="tags"><span>React</span><span>TypeScript</span><span>PDF.js / pdf-lib</span></div>
 <a class="project-mark live-preview website-preview" href="https://lorendw7.github.io/inkline/" target="_blank" rel="noopener noreferrer" aria-label="Open Inkline website (opens in a new tab)">
 <span class="preview-address"><span class="preview-dots" aria-hidden="true">● ● ●</span><span>lorendw7.github.io/inkline</span><span aria-hidden="true">↗</span></span>
@@ -194,8 +194,8 @@
 <article class="project-card project-row ai-card" data-category="ai" id="handloop">
 <div class="project-heading"><div class="project-top"><span>03 / CODING AGENT</span><span class="source-badge">Hand-written loop · 2026</span></div>
 <h3><a class="project-link" href="https://github.com/lorendw7/handloop" target="_blank" rel="noopener noreferrer">Handloop</a></h3></div>
-<div class="project-summary"><p>A bug-fixing coding agent whose loop I wrote by hand in Python, without an agent framework, and measured on 30 tasks with hidden tests (qwen3:8b, 3 runs per task). With the model's thinking off, the bare loop fixed 40%. Adding its features one at a time, only one helped: a finish check that refuses "done" until the tests pass after the last edit raised it to 57%, at about twice the time per run, and runs that never ran the tests fell from 84 to 4. Thinking alone reached 63%, at about 18 times the time; both together, 66%. An AI coding assistant wrote the tools, the tasks, and the scorer.</p>
-<div class="tags"><span>Python</span><span>Ollama</span><span>Agent evaluation</span></div></div>
+<div class="project-summary"><p>A bug-fixing coding agent whose loop I wrote by hand in Python, without an agent framework, and measured on 30 tasks with hidden tests (qwen3:8b, 3 runs per task). With the model's thinking off, the bare loop fixed 40%. Adding its features one at a time, only one helped: a finish check that refuses "done" until the tests pass after the last edit raised it to 57%, at about twice the time per run, and runs that never ran the tests fell from 84 to 4. Thinking alone reached 63%, at about 18 times the time; both together, 66%. Sending every tool call through an MCP server instead cost about 2 seconds per run to start the server and did not change the fix rate beyond run-to-run noise. I wrote the loop, the model calls and the MCP client by hand; an AI coding assistant wrote the tools, the MCP server, the tasks, the scorer, and the tests.</p>
+<div class="tags"><span>Python</span><span>Ollama / MCP</span><span>Agent evaluation</span></div></div>
 <div class="project-actions"><a class="project-demo" href="https://github.com/lorendw7/handloop" target="_blank" rel="noopener noreferrer"><span>Results &amp; source ↗</span></a></div>
 </article>
 </div>
@@ -297,10 +297,10 @@
 <article class="now-card now-card--platform" id="cadence">
 <div class="now-card__top"><span>02 / PERSONAL SOFTWARE</span><span class="status-pill">IN DEVELOPMENT</span></div>
 <h3><a href="https://lorendw7.github.io/Cadence/" target="_blank" rel="noopener noreferrer">Cadence</a></h3>
-<p>A planner for work and study, built while learning Flutter and Dart. I set the rules and wrote the task model and the saving logic by hand; an AI coding assistant wrote the rest and the tests. Selected in the 2nd round of Kyushu University's QREC Idea Challenge in December 2026. This project is supported by the Kyushu University Fund. Endorsed by the Robert T. Huang Entrepreneurship Center of Kyushu University (QREC)</p>
-<div class="now-card__facts"><span><b>Built</b> Task input and validation, title editing, completion, deletion, undo, and title copying</span><span><b>Next</b> A Web edition first: deadlines, plans, and the Today and Week pages, then saving on a server</span></div>
-<details class="scope-details"><summary>Platforms &amp; current limits</summary><p>December 9, 2026: tasks stay in memory; saving, sign-in, and the full planner remain planned. The Web edition comes first, then Windows; the earlier Android route is paused. The website shows the design, not a released app. The QREC selection supports a planned study with users; it is not a university app or a release.</p></details>
-<div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/Cadence/" target="_blank" rel="noopener noreferrer">Project website ↗</a><a class="project-demo secondary" href="https://github.com/lorendw7/Cadence" target="_blank" rel="noopener noreferrer">Source &amp; plan ↗</a></div>
+<p>A planner for work, study and daily life, made first for university students in Japan: a Flutter app with a Java (Spring Boot) and PostgreSQL server. I decide the rules and the design and accept each story. I wrote the task model's title rule and the edit-saving logic by hand; an AI coding assistant writes the rest of the code and the tests. Selected in the 2nd round of Kyushu University's QREC Idea Challenge in December 2026. This project is supported by the Kyushu University Fund. Endorsed by the Robert T. Huang Entrepreneurship Center of Kyushu University (QREC)</p>
+<div class="now-card__facts"><span><b>Built</b> Web 1.0, finished December 12, 2026: tasks with deadlines, plans, the Today and Week pages, Google sign-in, saving on the server, editing, deleting with undo, export, and account deletion, in Japanese, English, and Chinese. Since then: search, restoring an export, overlaps and free time, and public holidays for Japan, China, and Singapore</span><span><b>Next</b> A local Windows edition that keeps everything in one file on the computer, with no sign-in or server, first for me and a family member</span></div>
+<details class="scope-details"><summary>Platforms &amp; current limits</summary><p>As of December 14, 2026. Everything runs on my development computer with fictional data; nothing is deployed or released, and nobody else will be invited before Web 2.0. For December 2026 the assistant writes all of the code, including the parts I usually write by hand; I read it when I return to the code in January. Phone apps come after Web 2.0. The app's source is closed; the public repository holds only the concept website, which shows the design, not a released app. The QREC selection is a program selection; it is not a university app or a release.</p></details>
+<div class="project-actions"><a class="project-demo" href="https://lorendw7.github.io/Cadence/" target="_blank" rel="noopener noreferrer">Project website ↗</a></div>
 </article>
 </div>
 <aside class="learning-log" id="learning-log" aria-labelledby="learning-title">
@@ -401,7 +401,7 @@
 </div>
 <div>
 <span class=small-label>BACKEND &amp; TOOLS</span>
-<ul class="skill-list"><li><a href="#context-bridge">Go concurrency<span aria-hidden="true"> ↑</span></a></li><li><a href="#procmon">Linux<span aria-hidden="true"> ↑</span></a></li><li>Docker</li><li>Git</li><li><a href="#inkline">React<span aria-hidden="true"> ↑</span></a></li></ul>
+<ul class="skill-list"><li><a href="#context-bridge">Go concurrency<span aria-hidden="true"> ↑</span></a></li><li><a href="#procmon">Linux<span aria-hidden="true"> ↑</span></a></li><li>Docker</li><li>Git</li><li>React</li></ul>
 </div>
 </section>
 <section class="contact-section" id="contact">

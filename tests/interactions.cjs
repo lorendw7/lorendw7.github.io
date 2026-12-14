@@ -28,7 +28,7 @@ const expected = ['Inkline', 'Gitlet', 'Handloop'];
       }), true, `${width}px: the complete hero image must fit without clipping`);
       assert.deepEqual(await page.locator('.featured-grid h3').allTextContents(), expected);
       assert.equal(await page.locator('.project-card:visible').count(), 3);
-      assert.equal(await page.locator('#research .publication').count(), 1);
+      assert.equal(await page.locator('#research .publication').count(), 3);
       await page.locator('[data-filter=creative]').click();
       assert.equal(new URL(page.url()).searchParams.get('filter'), 'creative');
       assert.equal(await page.locator('.project-card:visible').count(), 1);
