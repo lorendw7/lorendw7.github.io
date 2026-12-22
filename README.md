@@ -70,7 +70,7 @@ The checks cover desktop and mobile layouts, filters, history, section links, ke
 The site follows the same facts as the resume. Check every claim before publishing.
 
 - Separate working features from plans, prototypes, and unmeasured results.
-- Say who wrote what on every project: the user's own code, a course, book, or tutorial, or an AI coding assistant.
+- Say who wrote what on every featured project, and on the others wherever it is known (Goat Notes and Knowledge Graph Generator do not say yet): the user's own code, a course, book, or tutorial, or an AI coding assistant.
 - The featured projects match the English resume: Inkline, Gitlet and Handloop. LingoGraph Agent (course-based; an AI coding assistant wrote the extensions while the user set the plan), Procmon and the tutorial projects stay under "More projects".
 - Kyudai LLM Context Bridge, as of December 18, 2026 (L1–L3 and L4-1 to L4-8): Bearer authentication, owner-scoped in-memory sessions, a model allowlist, a turn state machine with replay checks, atomic admission of concurrent turns, a bounded executor, generation deadlines with cancellation, history assembly after a switch, and turn routes over HTTP. The turn routes pass tests but are not enabled in the running server. A → B → A works only with test models. The user wrote the state machine, admission, executor, and `buildHistory`, and typed in the deadlines and cancellation from reference code; since December 12 the user writes the research-core items and an AI assistant writes the rest, including the turn routes, most of the tests, the docs, and the project website. Do not say it works with real models, saves tokens, or is an agent.
 - LingoGraph Agent: the agent loop, tools, and word-list notebook come from a JetBrains course. An AI coding assistant wrote the evaluation (fully correct runs 50/60 → 60/60 after fixes), the Ollama/Gemini switch, the FastAPI service, Docker, CI, and the private Cloud Run deployment; the user chose what to build and in what order and checked the 40 accepted translations by hand. The word labels were judged only by an LLM, and the Anki/MCP tools are untested.
@@ -86,6 +86,7 @@ The site follows the same facts as the resume. Check every claim before publishi
 - Languages: Chinese (native), English (TOEFL iBT 83), Japanese (elementary, N5–N4 level).
 - Skills match the resume (December 12, 2026): Python, Go, Java, C/C++, TypeScript/JavaScript, SQL, Shell; agent loops and tool calling, agent and LLM evaluation, LLM-as-judge, PyTorch; Go concurrency, Linux, Docker, Git, React. Spring Boot, Redis, Vue, NumPy, Pandas and scikit-learn were removed: they came only from tutorial projects or nothing on the site supports them.
 - The research assistant appointment began in November 2026.
+- Career goal (December 22, 2026): the introduction, About, and Contact sections say that the user wants to stay in Japan long-term and is looking for a new-graduate engineering role from April 2028. Name no company, and keep the Japanese level honest (N5–N4 now, N3 is a goal).
 - Contact is through GitHub. CVs are available on request; private contact details and resume files are not published.
 
 Asset sources and licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
