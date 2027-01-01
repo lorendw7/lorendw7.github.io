@@ -88,7 +88,7 @@ The site follows the same facts as the resume. Check every claim before publishi
 - Skills match the resume (December 12, 2026): Python, Go, Java, C/C++, TypeScript/JavaScript, SQL, Shell; agent loops and tool calling, agent and LLM evaluation, LLM-as-judge, PyTorch; Go concurrency, Linux, Docker, Git, React. Spring Boot, Redis, Vue, NumPy, Pandas and scikit-learn were removed: they came only from tutorial projects or nothing on the site supports them.
 - The research assistant appointment began in November 2026.
 - Career goal (December 22, 2026): the introduction, About, and Contact sections say that the user wants to stay in Japan long-term and is looking for a new-graduate engineering role from April 2028. Name no company, and keep the Japanese level honest (N5–N4 now, N3 is a goal).
-- Contact is through GitHub. CVs are available on request; private contact details and resume files are not published.
+- Contact is through GitHub, and private contact details are not published. Since January 1, 2027 one public CV is published at `assets/Shandong_He_CV.pdf` (the user's decision, for an application that asks for a link to a CV). It is the public edition, built from `resume/resume_en_public.tex` in the private job repository: no phone, no email, no figures from the GADE research, no title for the paper in preparation, and no QREC line. No page links to it. The full resume is still not published; replace this file only with a new build of the public edition, and check it against the rules above first.
 
 Asset sources and licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
